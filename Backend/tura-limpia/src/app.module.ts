@@ -9,6 +9,8 @@ import { BarriosModule } from './modules/barrios/barrios.module.js';
 import { RutasModule } from './modules/rutas/rutas.module.js';
 import { TurnosModule } from './modules/turnos/turnos.module.js';
 import { ProgramacionesModule } from './modules/programaciones/programaciones.module.js';
+import { DashboardModule } from './modules/dashboard/dashboard.module.js';
+import { SaludModule } from './modules/salud/salud.module.js';
 
 @Module({
   imports: [
@@ -21,9 +23,11 @@ import { ProgramacionesModule } from './modules/programaciones/programaciones.mo
     // Entrega 2
     VehiculosModule,
     ConductoresModule,
+    DashboardModule,
     // Entrega 3
     BarriosModule,
     RutasModule,
+    SaludModule,
     // Entrega 4
     TurnosModule,
     ProgramacionesModule,
