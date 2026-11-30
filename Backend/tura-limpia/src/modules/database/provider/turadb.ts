@@ -7,11 +7,12 @@ import { TokenRevocado } from '../../autenticacion/models/token-revocado.model.j
 import { Vehiculo } from '../../vehiculos/models/vehiculo.model.js';
 import { Conductor } from '../../conductores/models/conductor.model.js';
 import { Barrio } from '../../barrios/models/barrio.model.js';
-import { Turno } from '../../turnos/models/turno.model.js';
 import { Ruta } from '../../rutas/models/ruta.model.js';
 import { RutaBarrio } from '../../rutas/models/ruta-barrio.model.js';
 import { PuntoRuta } from '../../rutas/models/punto-ruta.model.js';
-
+import { Turno } from '../../turnos/models/turno.model.js';
+import { Programacion } from '../../programaciones/models/programacion.model.js';
+import { ProgramacionDia } from '../../programaciones/models/programacion-dia.model.js';
 
 export const models = [
   Administrador,
@@ -23,8 +24,9 @@ export const models = [
   Ruta,
   RutaBarrio,
   PuntoRuta,
+  Programacion,
+  ProgramacionDia,
 ];
-
 
 export const TURADB = {
   provide: 'SEQUELIZE_CITAS',
