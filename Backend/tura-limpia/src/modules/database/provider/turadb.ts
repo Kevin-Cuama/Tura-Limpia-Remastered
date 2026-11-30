@@ -31,21 +31,32 @@ export const models = [
 export const TURADB = {
   provide: 'SEQUELIZE_CITAS',
   useFactory: async () => {
-    const sequelize = new Sequelize({
-      dialect: 'postgres',
-      dialectOptions: {
-        multipleStatements: true,
-        useUTC: false,
-        dateStrings: true,
-        typeCast: true,
-      },
-      timezone: 'America/Bogota',
+    const opcionesSSL = Config.dbSSL
+      ? {
+          ssl: {
+            require: true,
+            rejectUnauthorized: true,
+          },
+        }
+      : {};
+
+const opcionesSequelize = {
+  dialect: 'postgres' as const,
+  dialectOptions: opcionesSSL,
+  timezone: 'America/Bogota',
+};
+
+const sequelize = Config.dbUrl
+  ? new Sequelize(Config.dbUrl, opcionesSequelize)
+  : new Sequelize({
+      ...opcionesSequelize,
       host: Config.dbHost,
       port: Config.dbPuerto,
       username: Config.dbUsuario,
       password: Config.dbContrasenna,
       database: Config.dbBaseDatos,
     });
+
 
     sequelize.addModels(models);
 
@@ -54,7 +65,10 @@ export const TURADB = {
       await sequelize.authenticate();
 
       console.log('Conexión exitosa con PostgreSQL');
-      console.log('Base de datos:', Config.dbBaseDatos);
+      console.log(
+        'Modo de conexión:',
+        Config.dbUrl ? 'DATABASE_URL' : 'Variables locales',
+      );
     } catch (error) {
       console.error('Error al conectar con PostgreSQL:', error);
       throw error;
@@ -63,4 +77,3 @@ export const TURADB = {
     return sequelize;
   },
 };
-
