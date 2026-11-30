@@ -4,6 +4,7 @@ import { DatabaseModule } from './modules/database/database.module.js';
 import { AutenticacionModule } from './modules/autenticacion/autenticacion.module.js';
 import { AdministradorModule } from './modules/administrador/administrador.module.js';
 import { VehiculosModule } from './modules/vehiculos/vehiculos.module.js';
+import { ConductoresModule } from './modules/conductores/conductores.module.js';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { VehiculosModule } from './modules/vehiculos/vehiculos.module.js';
     AdministradorModule,
     // Entrega 2
     VehiculosModule,
+    ConductoresModule,
   ],
 })
 export class AppModule {}

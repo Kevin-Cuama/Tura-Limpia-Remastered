@@ -5,11 +5,13 @@ import { Sequelize } from 'sequelize-typescript';
 import { Administrador } from '../../administrador/models/administrador.model.js';
 import { TokenRevocado } from '../../autenticacion/models/token-revocado.model.js';
 import { Vehiculo } from '../../vehiculos/models/vehiculo.model.js';
+import { Conductor } from '../../conductores/models/conductor.model.js';
 
 export const models = [
   Administrador,
   TokenRevocado,
   Vehiculo,
+  Conductor,
 ];
 
 export const TURADB = {
