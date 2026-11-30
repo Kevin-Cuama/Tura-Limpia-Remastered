@@ -6,13 +6,19 @@ import { Administrador } from '../../administrador/models/administrador.model.js
 import { TokenRevocado } from '../../autenticacion/models/token-revocado.model.js';
 import { Vehiculo } from '../../vehiculos/models/vehiculo.model.js';
 import { Conductor } from '../../conductores/models/conductor.model.js';
+import { Barrio } from '../../barrios/models/barrio.model.js';
+import { Turno } from '../../turnos/models/turno.model.js';
+
 
 export const models = [
   Administrador,
   TokenRevocado,
   Vehiculo,
   Conductor,
+  Barrio,
+  Turno,
 ];
+
 
 export const TURADB = {
   provide: 'SEQUELIZE_CITAS',

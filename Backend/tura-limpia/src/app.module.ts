@@ -5,6 +5,8 @@ import { AutenticacionModule } from './modules/autenticacion/autenticacion.modul
 import { AdministradorModule } from './modules/administrador/administrador.module.js';
 import { VehiculosModule } from './modules/vehiculos/vehiculos.module.js';
 import { ConductoresModule } from './modules/conductores/conductores.module.js';
+import { BarriosModule } from './modules/barrios/barrios.module.js';
+import { TurnosModule } from './modules/turnos/turnos.module.js';
 
 @Module({
   imports: [
@@ -17,6 +19,8 @@ import { ConductoresModule } from './modules/conductores/conductores.module.js';
     // Entrega 2
     VehiculosModule,
     ConductoresModule,
+    BarriosModule,
+    TurnosModule,
   ],
 })
 export class AppModule {}
