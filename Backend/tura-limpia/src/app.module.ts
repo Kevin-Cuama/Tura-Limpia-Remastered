@@ -7,6 +7,7 @@ import { VehiculosModule } from './modules/vehiculos/vehiculos.module.js';
 import { ConductoresModule } from './modules/conductores/conductores.module.js';
 import { BarriosModule } from './modules/barrios/barrios.module.js';
 import { TurnosModule } from './modules/turnos/turnos.module.js';
+import { RutasModule } from './modules/rutas/rutas.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { TurnosModule } from './modules/turnos/turnos.module.js';
     ConductoresModule,
     BarriosModule,
     TurnosModule,
+    RutasModule,
   ],
 })
 export class AppModule {}

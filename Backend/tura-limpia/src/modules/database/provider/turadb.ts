@@ -8,6 +8,9 @@ import { Vehiculo } from '../../vehiculos/models/vehiculo.model.js';
 import { Conductor } from '../../conductores/models/conductor.model.js';
 import { Barrio } from '../../barrios/models/barrio.model.js';
 import { Turno } from '../../turnos/models/turno.model.js';
+import { Ruta } from '../../rutas/models/ruta.model.js';
+import { RutaBarrio } from '../../rutas/models/ruta-barrio.model.js';
+import { PuntoRuta } from '../../rutas/models/punto-ruta.model.js';
 
 
 export const models = [
@@ -17,6 +20,9 @@ export const models = [
   Conductor,
   Barrio,
   Turno,
+  Ruta,
+  RutaBarrio,
+  PuntoRuta,
 ];
 
 
