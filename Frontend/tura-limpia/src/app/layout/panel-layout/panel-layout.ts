@@ -4,6 +4,8 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../core/services/auth.service';
+import { Avisos } from '../../shared/avisos/avisos';
+import { Confirmar } from '../../shared/confirmar/confirmar';
 
 export interface EnlaceMenu {
   ruta: string;
@@ -16,7 +18,7 @@ export interface EnlaceMenu {
  */
 @Component({
   selector: 'app-panel-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, DatePipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, DatePipe, Avisos, Confirmar],
   templateUrl: './panel-layout.html',
   styleUrl: './panel-layout.scss',
 })
