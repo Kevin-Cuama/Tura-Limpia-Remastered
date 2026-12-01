@@ -1,0 +1,112 @@
+<section class="pagina">
+  <header class="pagina__cabeza">
+    <div>
+      <p class="migas"><a routerLink="/programacion">Programación</a> / {{ esNueva() ? 'Programar ruta' : 'Editar' }}</p>
+      <h1>{{ esNueva() ? 'Programar una ruta' : 'Editar programación' }}</h1>
+    </div>
+    @if (programacion(); as p) {
+      <span [class]="'estado estado--' + etiqueta[p.estado].tono">{{ etiqueta[p.estado].texto }}</span>
+    }
+  </header>
+
+  <form class="panel-blanco pagina" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+    @if (conflictos().length > 0) {
+      <div class="aviso aviso--alerta" role="alert">
+        <div>
+          <strong>{{ errores()[0] }}</strong>
+          <ul>@for (c of conflictos(); track $index) { <li>{{ c.descripcion }}</li> }</ul>
+          Cambia el vehículo, el conductor, el turno o los días y vuelve a guardar.
+        </div>
+      </div>
+    } @else if (errores().length > 0) {
+      <div class="aviso aviso--error" role="alert">
+        <div>
+          <strong>No se puede guardar la programación:</strong>
+          <ul>@for (m of errores(); track m) { <li>{{ m }}</li> }</ul>
+        </div>
+      </div>
+    }
+
+    <div class="rejilla-form">
+      <div class="campo" [class.campo--invalido]="invalido('idRuta')">
+        <label for="idRuta">Ruta</label>
+        <select id="idRuta" formControlName="idRuta">
+          <option [ngValue]="0" disabled>Selecciona la ruta</option>
+          @for (r of opciones.rutas(); track r.id) {
+            <option [ngValue]="r.id" [disabled]="!!motivoRuta(r) && r.id !== programacion()?.ruta?.id">
+              {{ r.nombre }}{{ motivoRuta(r) ? ' — ' + motivoRuta(r) : '' }}
+            </option>
+          }
+        </select>
+        <small [class.campo__error]="invalido('idRuta')">Solo rutas activas y con el recorrido trazado.</small>
+      </div>
+
+      <div class="campo" [class.campo--invalido]="invalido('idTurno')">
+        <label for="idTurno">Turno</label>
+        <select id="idTurno" formControlName="idTurno">
+          <option [ngValue]="0" disabled>Selecciona el turno</option>
+          @for (t of opciones.turnos(); track t.id) {
+            <option [ngValue]="t.id">{{ t.nombre }} ({{ t.horaInicio }} – {{ t.horaFin }})</option>
+          }
+        </select>
+        @if (invalido('idTurno')) { <small class="campo__error">Selecciona el turno.</small> }
+      </div>
+
+      <div class="campo" [class.campo--invalido]="invalido('idVehiculo')">
+        <label for="idVehiculo">Vehículo</label>
+        <select id="idVehiculo" formControlName="idVehiculo">
+          <option [ngValue]="0" disabled>Selecciona el vehículo</option>
+          @for (v of opciones.vehiculos(); track v.id) {
+            <option [ngValue]="v.id" [disabled]="!!motivoVehiculo(v) && v.id !== programacion()?.vehiculo?.id">
+              {{ v.placa }} · {{ v.marca }} {{ v.modelo }}{{ motivoVehiculo(v) ? ' — ' + motivoVehiculo(v) : '' }}
+            </option>
+          }
+        </select>
+        <small [class.campo__error]="invalido('idVehiculo')">No se asignan vehículos inactivos o en mantenimiento.</small>
+      </div>
+
+      <div class="campo" [class.campo--invalido]="invalido('idConductor')">
+        <label for="idConductor">Conductor</label>
+        <select id="idConductor" formControlName="idConductor">
+          <option [ngValue]="0" disabled>Selecciona el conductor</option>
+          @for (c of opciones.conductores(); track c.id) {
+            <option [ngValue]="c.id" [disabled]="!!motivoConductor(c) && c.id !== programacion()?.conductor?.id">
+              {{ c.nombreCompleto }}{{ motivoConductor(c) ? ' — ' + motivoConductor(c) : '' }}
+            </option>
+          }
+        </select>
+        <small [class.campo__error]="invalido('idConductor')">No se asignan conductores inactivos.</small>
+      </div>
+
+      <div class="campo" [class.campo--invalido]="invalido('fecha')">
+        <label for="fecha">Fecha de inicio</label>
+        <input id="fecha" type="date" formControlName="fecha" [min]="esNueva() ? hoy : null" />
+        <small>Desde este día se presta el servicio.</small>
+      </div>
+
+      <fieldset class="campo completo" [class.campo--invalido]="invalido('dias')">
+        <legend>Días en que se presta el servicio</legend>
+        <div class="opciones">
+          @for (d of dias; track d) {
+            <label>
+              <input type="checkbox" [checked]="tieneDia(d)" (change)="alternarDia(d)" />
+              {{ diaLargo[d] }}
+            </label>
+          }
+        </div>
+        @if (invalido('dias')) { <small class="campo__error">Selecciona al menos un día.</small> }
+      </fieldset>
+    </div>
+
+    @if (resumen(); as texto) {
+      <div class="aviso aviso--info">{{ texto }}</div>
+    }
+
+    <div class="acciones-form">
+      <a class="boton boton--secundario" routerLink="/programacion">Volver</a>
+      <button class="boton boton--principal" type="submit" [disabled]="guardando()">
+        {{ guardando() ? 'Validando…' : esNueva() ? 'Programar' : 'Guardar cambios' }}
+      </button>
+    </div>
+  </form>
+</section>

@@ -10,9 +10,18 @@ describe('leerError', () => {
     expect(leerError(e).mensajes).toHaveLength(2);
   });
 
-  it('muestra el mensaje de un dato repetido (409)', () => {
-    const e = new HttpErrorResponse({ status: 409, error: { message: 'Ya existe un vehículo con esa placa.' } });
-    expect(leerError(e)).toEqual({ mensajes: ['Ya existe un vehículo con esa placa.'], estado: 409 });
+  it('separa los conflictos de horario (409, RF-18)', () => {
+    const conflicto = {
+      tipo: 'VEHICULO', idProgramacion: 1, ruta: 'Ruta Centro', dias: ['LUNES'], horario: '06:00 – 14:00',
+      descripcion: 'El vehículo TLA101 ya está asignado a Ruta Centro los lunes de 06:00 – 14:00.',
+    };
+    const e = new HttpErrorResponse({
+      status: 409,
+      error: { message: 'El conductor o el vehículo ya tienen otra programación…', conflictos: [conflicto] },
+    });
+    const r = leerError(e);
+    expect(r.estado).toBe(409);
+    expect(r.conflictos[0].descripcion).toContain('TLA101');
   });
 
   it('explica cuando el servidor no responde', () => {

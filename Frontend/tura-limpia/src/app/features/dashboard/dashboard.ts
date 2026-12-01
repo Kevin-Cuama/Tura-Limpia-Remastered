@@ -5,6 +5,7 @@ import { forkJoin } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
 import { DashboardService } from './dashboard.service';
 import { IndicadoresDashboard, PerfilAdministrador } from './dashboard.models';
+import { ServiciosDelDia } from './servicios-del-dia/servicios-del-dia';
 
 type Icono = 'ok' | 'transito' | 'taller' | 'detenido' | 'inactivo' | 'pausa';
 
@@ -36,12 +37,12 @@ const COLOR = {
 };
 
 /**
- * Dashboard administrativo (RF-19): indicadores de vehículos, conductores y rutas
- * calculados por el backend con datos reales, y accesos a los módulos.
+ * Dashboard administrativo (RF-19 y RF-20): indicadores de vehículos, conductores
+ * y rutas calculados por el backend, servicios del día y accesos a los módulos.
  */
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, ServiciosDelDia],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })

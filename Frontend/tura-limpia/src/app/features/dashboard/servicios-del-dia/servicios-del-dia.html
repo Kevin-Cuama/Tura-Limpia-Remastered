@@ -1,0 +1,97 @@
+<section class="servicios panel-blanco" aria-labelledby="titulo-servicios">
+  <div class="servicios__cabeza">
+    <div>
+      <h2 id="titulo-servicios">
+        Servicios {{ filtros().fecha === hoy ? 'de hoy' : 'del día' }}
+      </h2>
+      @if (respuesta(); as r) {
+        <p>
+          {{ diaLargo[r.diaSemana] }}, {{ r.fecha + 'T12:00:00' | date: "d 'de' MMMM" }} ·
+          {{ r.total }} {{ r.total === 1 ? 'servicio programado' : 'servicios programados' }}
+        </p>
+      }
+    </div>
+    <div class="servicios__dias">
+      <button type="button" class="boton boton--secundario boton--chico" (click)="moverDia(-1)" aria-label="Día anterior">←</button>
+      <button type="button" class="boton boton--secundario boton--chico" (click)="filtrar('fecha', hoy)"
+        [disabled]="filtros().fecha === hoy">Hoy</button>
+      <button type="button" class="boton boton--secundario boton--chico" (click)="moverDia(1)" aria-label="Día siguiente">→</button>
+    </div>
+  </div>
+
+  <div class="filtros">
+    <div class="campo">
+      <label for="s-fecha">Fecha</label>
+      <input id="s-fecha" type="date" [value]="filtros().fecha" (change)="filtrar('fecha', $any($event.target).value)" />
+    </div>
+    <div class="campo">
+      <label for="s-ruta">Ruta</label>
+      <select id="s-ruta" [value]="filtros().idRuta" (change)="filtrar('idRuta', $any($event.target).value)">
+        <option value="">Todas</option>
+        @for (r of opciones.rutas(); track r.id) { <option [value]="r.id">{{ r.nombre }}</option> }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="s-conductor">Conductor</label>
+      <select id="s-conductor" [value]="filtros().idConductor" (change)="filtrar('idConductor', $any($event.target).value)">
+        <option value="">Todos</option>
+        @for (c of opciones.conductores(); track c.id) { <option [value]="c.id">{{ c.nombreCompleto }}</option> }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="s-vehiculo">Vehículo</label>
+      <select id="s-vehiculo" [value]="filtros().idVehiculo" (change)="filtrar('idVehiculo', $any($event.target).value)">
+        <option value="">Todos</option>
+        @for (v of opciones.vehiculos(); track v.id) { <option [value]="v.id">{{ v.placa }}</option> }
+      </select>
+    </div>
+  </div>
+
+  @if (error(); as mensaje) {
+    <div class="aviso aviso--error" role="alert">{{ mensaje }}</div>
+  }
+
+  <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">Horario</th>
+          <th scope="col">Ruta</th>
+          <th scope="col">Conductor</th>
+          <th scope="col">Vehículo</th>
+          <th scope="col">Estado</th>
+          <th scope="col"><span class="solo-lectores">Mapa</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of respuesta()?.servicios ?? []; track s.idProgramacion) {
+          <tr>
+            <td><strong>{{ s.turno.horaInicio }} – {{ s.turno.horaFin }}</strong><span class="sub">{{ s.turno.nombre }}</span></td>
+            <td>
+              {{ s.ruta.nombre }}<span class="sub">{{ s.ruta.tipoServicio }}</span>
+              @for (a of s.advertencias; track a) {
+                <span class="advertencia">⚠ {{ a }}</span>
+              }
+            </td>
+            <td>{{ s.conductor.nombreCompleto }}</td>
+            <td>{{ s.vehiculo.placa }}</td>
+            <td><span [class]="'estado estado--' + etiqueta[s.estado].tono">{{ etiqueta[s.estado].texto }}</span></td>
+            <td>
+              <div class="acciones">
+                <a class="boton boton--secundario boton--chico" [routerLink]="['/rutas', s.ruta.id, 'mapa']">Ver mapa</a>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="vacio">
+              @if (cargando()) { Cargando servicios… }
+              @else { No hay servicios programados para este día con esos filtros.
+                <a routerLink="/programacion/nueva">Programar una ruta</a> }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

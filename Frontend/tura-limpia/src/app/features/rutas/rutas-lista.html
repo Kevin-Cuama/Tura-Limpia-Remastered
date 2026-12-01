@@ -1,0 +1,88 @@
+<section class="pagina">
+  <header class="pagina__cabeza">
+    <div>
+      <h1>Rutas</h1>
+      <p>Rutas de recolección y barrido, con su recorrido sobre el mapa de Buenaventura.</p>
+    </div>
+    <a class="boton boton--principal" routerLink="/rutas/nueva">Crear ruta</a>
+  </header>
+
+  <div class="filtros">
+    <div class="campo campo--ancho">
+      <label for="buscar">Buscar</label>
+      <input id="buscar" type="search" placeholder="Nombre o descripción" [value]="buscar()"
+        (input)="escribir($any($event.target).value)" />
+    </div>
+    <div class="campo">
+      <label for="tipo">Tipo de servicio</label>
+      <select id="tipo" [value]="tipo()" (change)="tipo.set($any($event.target).value); filtrar()">
+        <option value="">Todos</option>
+        @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="estado">Estado</label>
+      <select id="estado" [value]="estado()" (change)="estado.set($any($event.target).value); filtrar()">
+        <option value="">Todas</option>
+        <option value="ACTIVA">Activas</option>
+        <option value="SUSPENDIDA">Suspendidas</option>
+      </select>
+    </div>
+  </div>
+
+  @if (error(); as mensaje) {
+    <div class="aviso aviso--error" role="alert">{{ mensaje }}</div>
+  }
+
+  <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">Ruta</th>
+          <th scope="col">Tipo de servicio</th>
+          <th scope="col">Barrios</th>
+          <th scope="col">Recorrido</th>
+          <th scope="col">Estado</th>
+          <th scope="col"><span class="solo-lectores">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of resultado()?.datos ?? []; track r.id) {
+          <tr>
+            <td>
+              <strong>{{ r.nombre }}</strong>
+              @if (r.programacionesActivas > 0) {
+                <span class="sub">{{ r.programacionesActivas }} programación(es) activa(s)</span>
+              }
+            </td>
+            <td>{{ r.tipoServicio }}</td>
+            <td>{{ nombresBarrios(r) || '—' }}</td>
+            <td>
+              @if (r.tieneRecorrido) {
+                <a [routerLink]="['/rutas', r.id, 'mapa']">{{ r.cantidadPuntos }} puntos</a>
+              } @else {
+                <span class="estado estado--alerta">Sin trazar</span>
+              }
+            </td>
+            <td><span [class]="'estado estado--' + etiqueta[r.estado].tono">{{ etiqueta[r.estado].texto }}</span></td>
+            <td>
+              <div class="acciones">
+                <a class="boton boton--secundario boton--chico" [routerLink]="['/rutas', r.id]">Editar y trazar</a>
+                <button type="button" class="boton boton--chico"
+                  [class.boton--peligro]="r.estado === 'ACTIVA'" [class.boton--secundario]="r.estado !== 'ACTIVA'"
+                  (click)="alternarEstado(r)">{{ r.estado === 'ACTIVA' ? 'Suspender' : 'Reactivar' }}</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="vacio">{{ cargando() ? 'Cargando rutas…' : 'No hay rutas con esos filtros.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (resultado(); as r) {
+    <app-paginador [pagina]="r.paginaActual" [porPagina]="r.paginasRegistro" [total]="r.total"
+      [totalPaginas]="r.totalPaginas" (cambiar)="irAPagina($event)" />
+  }
+</section>

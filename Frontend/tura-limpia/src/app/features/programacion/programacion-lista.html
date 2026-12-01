@@ -1,0 +1,102 @@
+<section class="pagina">
+  <header class="pagina__cabeza">
+    <div>
+      <h1>Programación</h1>
+      <p>Qué ruta presta servicio, con qué vehículo, conductor y turno, y qué días.</p>
+    </div>
+    <a class="boton boton--principal" routerLink="/programacion/nueva">Programar ruta</a>
+  </header>
+
+  <div class="filtros">
+    <div class="campo">
+      <label for="f-fecha">Con servicio el día</label>
+      <input id="f-fecha" type="date" [value]="filtros().fecha" (change)="filtrar('fecha', $any($event.target).value)" />
+    </div>
+    <div class="campo">
+      <label for="f-ruta">Ruta</label>
+      <select id="f-ruta" [value]="filtros().idRuta" (change)="filtrar('idRuta', $any($event.target).value)">
+        <option value="">Todas</option>
+        @for (r of opciones.rutas(); track r.id) { <option [value]="r.id">{{ r.nombre }}</option> }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="f-conductor">Conductor</label>
+      <select id="f-conductor" [value]="filtros().idConductor" (change)="filtrar('idConductor', $any($event.target).value)">
+        <option value="">Todos</option>
+        @for (c of opciones.conductores(); track c.id) { <option [value]="c.id">{{ c.nombreCompleto }}</option> }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="f-vehiculo">Vehículo</label>
+      <select id="f-vehiculo" [value]="filtros().idVehiculo" (change)="filtrar('idVehiculo', $any($event.target).value)">
+        <option value="">Todos</option>
+        @for (v of opciones.vehiculos(); track v.id) { <option [value]="v.id">{{ v.placa }}</option> }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="f-estado">Estado</label>
+      <select id="f-estado" [value]="filtros().estado" (change)="filtrar('estado', $any($event.target).value)">
+        <option value="">Todos</option>
+        <option value="ACTIVA">Activas</option>
+        <option value="DESACTIVADA">Desactivadas</option>
+        <option value="CANCELADA">Canceladas</option>
+      </select>
+    </div>
+    <button type="button" class="boton boton--secundario" (click)="limpiar()">Limpiar filtros</button>
+  </div>
+
+  @if (error(); as mensaje) {
+    <div class="aviso aviso--error" role="alert">{{ mensaje }}</div>
+  }
+
+  <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">Ruta</th>
+          <th scope="col">Vehículo</th>
+          <th scope="col">Conductor</th>
+          <th scope="col">Horario</th>
+          <th scope="col">Días</th>
+          <th scope="col">Desde</th>
+          <th scope="col">Estado</th>
+          <th scope="col"><span class="solo-lectores">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of resultado()?.datos ?? []; track p.id) {
+          <tr [class.fila-inactiva]="p.estado !== 'ACTIVA'">
+            <td><strong>{{ p.ruta.nombre }}</strong><span class="sub">{{ p.ruta.tipoServicio }}</span></td>
+            <td>{{ p.vehiculo.placa }}</td>
+            <td>{{ p.conductor.nombreCompleto }}</td>
+            <td>{{ p.turno.horaInicio }} – {{ p.turno.horaFin }}<span class="sub">{{ p.turno.nombre }}</span></td>
+            <td>{{ diasCortos(p.dias) }}</td>
+            <td>{{ p.fecha + 'T12:00:00' | date: 'd MMM y' }}</td>
+            <td><span [class]="'estado estado--' + etiqueta[p.estado].tono">{{ etiqueta[p.estado].texto }}</span></td>
+            <td>
+              <div class="acciones">
+                <a class="boton boton--secundario boton--chico" [routerLink]="['/rutas', p.ruta.id, 'mapa']">Mapa</a>
+                @if (p.estado !== 'CANCELADA') {
+                  <a class="boton boton--secundario boton--chico" [routerLink]="['/programacion', p.id]">Editar</a>
+                  @if (p.estado === 'ACTIVA') {
+                    <button type="button" class="boton boton--secundario boton--chico" (click)="desactivar(p)">Desactivar</button>
+                  } @else {
+                    <button type="button" class="boton boton--secundario boton--chico" (click)="activar(p)">Reactivar</button>
+                  }
+                  <button type="button" class="boton boton--peligro boton--chico" (click)="cancelar(p)">Cancelar</button>
+                }
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="8" class="vacio">{{ cargando() ? 'Cargando…' : 'No hay programaciones con esos filtros.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (resultado(); as r) {
+    <app-paginador [pagina]="r.paginaActual" [porPagina]="r.paginasRegistro" [total]="r.total"
+      [totalPaginas]="r.totalPaginas" (cambiar)="irAPagina($event)" />
+  }
+</section>
