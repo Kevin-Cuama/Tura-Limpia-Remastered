@@ -1,0 +1,81 @@
+<section class="pagina">
+  <header class="pagina__cabeza">
+    <div>
+      <h1>Conductores</h1>
+      <p>Datos, licencia de conducción y estado de cada conductor.</p>
+    </div>
+    <a class="boton boton--principal" routerLink="/conductores/nuevo">Registrar conductor</a>
+  </header>
+
+  <div class="filtros">
+    <div class="campo campo--ancho">
+      <label for="buscar">Buscar</label>
+      <input id="buscar" type="search" placeholder="Nombre, documento o licencia" [value]="buscar()"
+        (input)="escribir($any($event.target).value)" />
+    </div>
+    <div class="campo">
+      <label for="estado">Estado</label>
+      <select id="estado" [value]="estado()" (change)="estado.set($any($event.target).value); filtrar()">
+        <option value="">Todos</option>
+        <option value="ACTIVO">Activos</option>
+        <option value="INACTIVO">Inactivos</option>
+      </select>
+    </div>
+  </div>
+
+  @if (error(); as mensaje) {
+    <div class="aviso aviso--error" role="alert">{{ mensaje }}</div>
+  }
+
+  <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">Conductor</th>
+          <th scope="col">Documento</th>
+          <th scope="col">Licencia</th>
+          <th scope="col">Vencimiento</th>
+          <th scope="col">Estado</th>
+          <th scope="col"><span class="solo-lectores">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of resultado()?.datos ?? []; track c.id) {
+          <tr [class.fila-inactiva]="c.estado === 'INACTIVO'">
+            <td><strong>{{ c.nombreCompleto }}</strong></td>
+            <td>{{ c.numeroDocumento }}</td>
+            <td>{{ c.numeroLicencia }} <span class="sub">Categoría {{ c.categoriaLicencia }}</span></td>
+            <td>
+              {{ c.vencimientoLicencia + 'T12:00:00' | date: 'd MMM y' }}
+              @if (!c.licenciaVigente) {
+                <span class="estado estado--critico">Vencida</span>
+              }
+            </td>
+            <td>
+              <span [class]="'estado estado--' + etiqueta[c.estado].tono">{{ etiqueta[c.estado].texto }}</span>
+            </td>
+            <td>
+              <div class="acciones">
+                <a class="boton boton--secundario boton--chico" [routerLink]="['/conductores', c.id]">Ver y editar</a>
+                <button type="button" class="boton boton--chico"
+                  [class.boton--peligro]="c.estado === 'ACTIVO'" [class.boton--secundario]="c.estado !== 'ACTIVO'"
+                  (click)="alternarEstado(c)">{{ c.estado === 'ACTIVO' ? 'Desactivar' : 'Activar' }}</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="vacio">
+              {{ cargando() ? 'Cargando conductores…' : 'No hay conductores con esos filtros.' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (resultado(); as r) {
+    <app-paginador [pagina]="r.paginaActual" [porPagina]="r.paginasRegistro" [total]="r.total"
+      [totalPaginas]="r.totalPaginas" (cambiar)="irAPagina($event)" />
+  }
+</section>

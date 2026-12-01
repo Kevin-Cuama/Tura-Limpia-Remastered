@@ -1,0 +1,83 @@
+<section class="pagina">
+  <header class="pagina__cabeza">
+    <div>
+      <p class="migas"><a routerLink="/vehiculos">Vehículos</a> / {{ esNuevo() ? 'Registrar' : vehiculo()?.placa }}</p>
+      <h1>{{ esNuevo() ? 'Registrar vehículo' : 'Vehículo ' + (vehiculo()?.placa ?? '') }}</h1>
+    </div>
+    @if (vehiculo(); as v) {
+      <span [class]="'estado estado--' + etiqueta[v.estadoOperativo].tono">
+        {{ etiqueta[v.estadoOperativo].texto }}{{ v.activo ? '' : ' · desactivado' }}
+      </span>
+    }
+  </header>
+
+  <form class="panel-blanco" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+    @if (errores().length > 0) {
+      <div class="aviso aviso--error" role="alert">
+        <div>
+          <strong>No se pudo guardar.</strong>
+          <ul>@for (m of errores(); track m) { <li>{{ m }}</li> }</ul>
+        </div>
+      </div>
+    }
+
+    <div class="rejilla-form">
+      <div class="campo" [class.campo--invalido]="invalido('placa')">
+        <label for="placa">Placa</label>
+        <input id="placa" formControlName="placa" autocomplete="off" placeholder="ABC123"
+          style="text-transform: uppercase" maxlength="7" />
+        @if (invalido('placa')) {
+          <small class="campo__error">Escribe la placa con 3 letras y 3 números, por ejemplo ABC123.</small>
+        } @else {
+          <small>No se puede repetir entre vehículos.</small>
+        }
+      </div>
+
+      <div class="campo" [class.campo--invalido]="invalido('capacidad')">
+        <label for="capacidad">Capacidad (m³)</label>
+        <input id="capacidad" type="number" min="1" max="100" formControlName="capacidad" />
+        @if (invalido('capacidad')) {
+          <small class="campo__error">La capacidad debe estar entre 1 y 100.</small>
+        }
+      </div>
+
+      <div class="campo" [class.campo--invalido]="invalido('marca')">
+        <label for="marca">Marca</label>
+        <input id="marca" formControlName="marca" placeholder="Chevrolet" />
+        @if (invalido('marca')) { <small class="campo__error">Escribe la marca.</small> }
+      </div>
+
+      <div class="campo" [class.campo--invalido]="invalido('modelo')">
+        <label for="modelo">Modelo</label>
+        <input id="modelo" formControlName="modelo" placeholder="NPR Compactador" />
+        @if (invalido('modelo')) { <small class="campo__error">Escribe el modelo.</small> }
+      </div>
+
+      <div class="campo">
+        <label for="estadoOperativo">Estado operativo</label>
+        <select id="estadoOperativo" formControlName="estadoOperativo">
+          @for (e of estados; track e[0]) {
+            <option [value]="e[0]">{{ e[1].texto }}</option>
+          }
+        </select>
+        @if (vehiculo() && !vehiculo()!.activo) {
+          <small>El vehículo está desactivado. Actívalo desde el listado para cambiar su estado.</small>
+        }
+      </div>
+
+      @if (vehiculo(); as v) {
+        <div class="campo">
+          <span class="campo__titulo">Registro</span>
+          <small>Creado el {{ v.creadoEn | date: 'd MMM y, h:mm a' }} · última edición {{ v.actualizadoEn | date: 'd MMM y, h:mm a' }}</small>
+        </div>
+      }
+    </div>
+
+    <div class="acciones-form">
+      <a class="boton boton--secundario" routerLink="/vehiculos">Cancelar</a>
+      <button class="boton boton--principal" type="submit" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : esNuevo() ? 'Registrar vehículo' : 'Guardar cambios' }}
+      </button>
+    </div>
+  </form>
+</section>
