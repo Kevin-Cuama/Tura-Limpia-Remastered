@@ -1,0 +1,78 @@
+<section class="pagina">
+  <header class="pagina__cabeza">
+    <div>
+      <p class="migas"><a routerLink="/rutas">Rutas</a> / {{ esNueva() ? 'Crear' : ruta()?.nombre }}</p>
+      <h1>{{ esNueva() ? 'Crear ruta' : ruta()?.nombre }}</h1>
+    </div>
+    @if (ruta(); as r) {
+      <span [class]="'estado estado--' + etiqueta[r.estado].tono">{{ etiqueta[r.estado].texto }}</span>
+    }
+  </header>
+
+  <form class="ruta" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+    @if (errores().length > 0) {
+      <div class="aviso aviso--error completo" role="alert">
+        <div>
+          <strong>No se pudo guardar.</strong>
+          <ul>@for (m of errores(); track m) { <li>{{ m }}</li> }</ul>
+        </div>
+      </div>
+    }
+
+    <div class="panel-blanco ruta__datos">
+      <h2>Datos de la ruta</h2>
+      <div class="pagina">
+        <div class="campo" [class.campo--invalido]="invalido('nombre')">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" formControlName="nombre" placeholder="Ruta Centro" autocomplete="off" />
+          @if (invalido('nombre')) { <small class="campo__error">Escribe el nombre de la ruta.</small> }
+        </div>
+
+        <div class="campo">
+          <label for="tipoServicio">Tipo de servicio</label>
+          <select id="tipoServicio" formControlName="tipoServicio">
+            @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción (opcional)</label>
+          <textarea id="descripcion" formControlName="descripcion" maxlength="1000"
+            placeholder="Por dónde pasa, horario habitual, observaciones…"></textarea>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Barrios que atiende ({{ seleccionados().size }})</legend>
+          @if (barrios().length > 8) {
+            <input type="search" placeholder="Filtrar barrios" aria-label="Filtrar barrios"
+              [value]="filtroBarrios()" (input)="filtroBarrios.set($any($event.target).value)" />
+          }
+          <div class="opciones ruta__barrios">
+            @for (b of barriosVisibles(); track b.id) {
+              <label>
+                <input type="checkbox" [checked]="seleccionados().has(b.id)" (change)="alternarBarrio(b.id)" />
+                {{ b.nombre }}
+              </label>
+            } @empty {
+              <small>No hay barrios. <a routerLink="/barrios">Regístralos aquí.</a></small>
+            }
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="panel-blanco ruta__mapa">
+      <h2>Recorrido</h2>
+      @if (listo()) {
+        <app-mapa-recorrido [(puntos)]="puntos" [editable]="true" alto="460px" />
+      }
+    </div>
+
+    <div class="acciones-form completo">
+      <a class="boton boton--secundario" routerLink="/rutas">Cancelar</a>
+      <button class="boton boton--principal" type="submit" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : esNueva() ? 'Crear ruta' : 'Guardar cambios' }}
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,90 @@
+<section class="pagina">
+  <header class="pagina__cabeza">
+    <div>
+      <h1>Barrios y sectores</h1>
+      <p>Los sectores de Buenaventura que atiende el servicio de recolección.</p>
+    </div>
+  </header>
+
+  <div class="dos-columnas">
+    <div class="pagina">
+      <div class="filtros">
+        <div class="campo campo--ancho">
+          <label for="buscar">Buscar barrio</label>
+          <input id="buscar" type="search" placeholder="Nombre del barrio" [value]="buscar()"
+            (input)="escribir($any($event.target).value)" />
+        </div>
+      </div>
+
+      <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th scope="col">Barrio o sector</th>
+              <th scope="col" class="num">Rutas</th>
+              <th scope="col"><span class="solo-lectores">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (b of resultado()?.datos ?? []; track b.id) {
+              <tr>
+                <td>
+                  <strong>{{ b.nombre }}</strong>
+                  @if (b.descripcion) { <span class="sub">{{ b.descripcion }}</span> }
+                </td>
+                <td class="num">{{ b.cantidadRutas }}</td>
+                <td>
+                  <div class="acciones">
+                    <button type="button" class="boton boton--secundario boton--chico" (click)="editar(b)">Editar</button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="3" class="vacio">{{ cargando() ? 'Cargando…' : 'No hay barrios registrados con ese nombre.' }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (resultado(); as r) {
+        <app-paginador [pagina]="r.paginaActual" [porPagina]="r.paginasRegistro" [total]="r.total"
+          [totalPaginas]="r.totalPaginas" (cambiar)="irAPagina($event)" />
+      }
+    </div>
+
+    <form class="panel-blanco pagina" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      <h2>{{ editando() ? 'Editar ' + editando()!.nombre : 'Registrar barrio' }}</h2>
+
+      @if (errores().length > 0) {
+        <div class="aviso aviso--error" role="alert">
+          <ul>@for (m of errores(); track m) { <li>{{ m }}</li> }</ul>
+        </div>
+      }
+
+      <div class="campo" [class.campo--invalido]="invalido('nombre')">
+        <label for="nombre-barrio">Nombre</label>
+        <input id="nombre-barrio" formControlName="nombre" placeholder="La Playita" autocomplete="off" />
+        @if (invalido('nombre')) {
+          <small class="campo__error">Escribe el nombre del barrio.</small>
+        } @else {
+          <small>No se puede repetir, aunque cambien las mayúsculas.</small>
+        }
+      </div>
+
+      <div class="campo" [class.campo--invalido]="invalido('descripcion')">
+        <label for="descripcion-barrio">Descripción (opcional)</label>
+        <textarea id="descripcion-barrio" formControlName="descripcion" maxlength="255"
+          placeholder="Sector de la isla Cascajal"></textarea>
+      </div>
+
+      <div class="acciones-form">
+        @if (editando()) {
+          <button type="button" class="boton boton--secundario" (click)="nuevo()">Cancelar edición</button>
+        }
+        <button class="boton boton--principal" type="submit" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando…' : editando() ? 'Guardar cambios' : 'Registrar barrio' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -190,3 +190,405 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   Componentes compartidos de los módulos (entregas 2 a 4)
+   ========================================================= */
+
+.boton--peligro {
+  background: transparent;
+  color: var(--texto-error);
+  border-color: #e3b5b5;
+
+  &:hover:not(:disabled) {
+    background: var(--fondo-error);
+  }
+}
+
+.boton--chico {
+  min-height: 34px;
+  padding: 0 0.75rem;
+  font-size: var(--t-sm);
+}
+
+.boton--enlace {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  color: var(--mangle-600);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Encabezado de cada módulo */
+.pagina {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pagina__cabeza {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  h1 {
+    font-size: var(--t-2xl);
+  }
+
+  p {
+    margin-top: 0.25rem;
+    color: var(--tinta-2);
+  }
+}
+
+.migas {
+  font-size: var(--t-sm);
+  color: var(--tinta-2);
+
+  a {
+    color: inherit;
+  }
+}
+
+/* Paneles */
+.panel-blanco {
+  background: var(--superficie);
+  border: 1px solid var(--linea-suave);
+  border-radius: var(--radio-panel);
+  padding: 1.25rem 1.5rem;
+}
+
+.panel-blanco > h2 {
+  font-size: var(--t-md);
+  margin-bottom: 1rem;
+}
+
+/* Filtros sobre las tablas */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+
+  .campo {
+    min-width: 160px;
+    flex: 1 1 160px;
+  }
+
+  .campo--ancho {
+    flex: 2 1 240px;
+  }
+}
+
+/* Campos de formulario */
+.campo {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+
+  label,
+  legend {
+    font-weight: 500;
+    font-size: var(--t-sm);
+    padding: 0;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 0.75rem;
+    font: 400 var(--t-base) var(--fuente);
+    color: var(--tinta);
+    background: #fff;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-control);
+
+    &:hover {
+      border-color: var(--tinta-3);
+    }
+
+    &:focus-visible {
+      border-color: var(--mangle-600);
+    }
+
+    &:disabled {
+      background: var(--concreto);
+      color: var(--tinta-2);
+    }
+  }
+
+  textarea {
+    padding: 0.625rem 0.75rem;
+    min-height: 84px;
+    resize: vertical;
+  }
+
+  small {
+    font-size: var(--t-sm);
+    color: var(--tinta-2);
+  }
+
+  .campo__error {
+    color: var(--texto-error);
+  }
+}
+
+.campo--invalido :is(input, select, textarea) {
+  border-color: var(--estado-critico);
+}
+
+fieldset.campo {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.rejilla-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+
+  .completo {
+    grid-column: 1 / -1;
+  }
+}
+
+.acciones-form {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* Casillas tipo "chip" (días de la semana, barrios) */
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  label {
+    position: relative; // la casilla oculta queda dentro del chip
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    user-select: none;
+  }
+
+  label:has(input:checked) {
+    background: var(--mangle-800);
+    border-color: var(--mangle-800);
+    color: #fff;
+  }
+
+  label:has(input:focus-visible) {
+    box-shadow: var(--foco);
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Tablas */
+.tabla-contenedor {
+  overflow-x: auto;
+  background: var(--superficie);
+  border: 1px solid var(--linea-suave);
+  border-radius: var(--radio-panel);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--linea-suave);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--tinta-2);
+    background: #f3f6f5;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: #f6f9f8;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .acciones {
+    display: flex;
+    gap: 0.375rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  .sub {
+    display: block;
+    color: var(--tinta-2);
+  }
+}
+
+.fila-inactiva td {
+  color: var(--tinta-3);
+}
+
+.vacio {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--tinta-2);
+}
+
+/* Chips de estado: siempre con punto de color + texto */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.6rem 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eef2f1;
+  color: var(--tinta);
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--estado-neutro);
+  }
+}
+
+.estado--bien {
+  background: #e4f4e4;
+  &::before { background: var(--estado-bien); }
+}
+
+.estado--transito {
+  background: #e3edf7;
+  &::before { background: var(--estado-transito); }
+}
+
+.estado--alerta {
+  background: #fdf1d6;
+  &::before { background: var(--estado-alerta); }
+}
+
+.estado--critico {
+  background: var(--fondo-error);
+  color: var(--texto-error);
+  &::before { background: var(--estado-critico); }
+}
+
+.aviso--exito {
+  background: #e4f4e4;
+  color: #145214;
+}
+
+.aviso--alerta {
+  background: #fdf1d6;
+  color: #6b4a00;
+}
+
+.aviso ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 720px) {
+  .rejilla-form {
+    grid-template-columns: 1fr;
+  }
+
+  .pagina__cabeza h1 {
+    font-size: var(--t-xl);
+  }
+}
+
+.campo__titulo {
+  font-weight: 500;
+  font-size: var(--t-sm);
+}
+
+/* Selector de estado dentro de una tabla (se ve como un chip) */
+select.selector-estado {
+  appearance: auto;
+  min-height: 32px;
+  padding: 0 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 600 var(--t-sm) var(--fuente);
+  color: var(--tinta);
+  cursor: pointer;
+
+  &::before {
+    display: none;
+  }
+
+  &:hover {
+    border-color: var(--tinta-3);
+  }
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Lista + formulario lado a lado (barrios, turnos) */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .dos-columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campo__error {
+  color: var(--texto-error);
+  font-size: var(--t-sm);
+}

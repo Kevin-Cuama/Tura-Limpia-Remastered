@@ -1,9 +1,11 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
 import { DashboardService } from './dashboard.service';
-import { IndicadoresDashboard, PerfilAdministrador, ResultadoIndicadores } from './dashboard.models';
+import { IndicadoresDashboard, PerfilAdministrador } from './dashboard.models';
+import { ServiciosDelDia } from './servicios-del-dia/servicios-del-dia';
 
 type Icono = 'ok' | 'transito' | 'taller' | 'detenido' | 'inactivo' | 'pausa';
 
@@ -23,6 +25,7 @@ interface GrupoIndicadores {
   enlace: string;
   partes: ParteEstado[];
   extra?: { etiqueta: string; valor: number };
+  enlaceExtra?: string;
 }
 
 const COLOR = {
@@ -34,12 +37,12 @@ const COLOR = {
 };
 
 /**
- * Dashboard administrativo (RF-19): indicadores de vehículos, conductores y rutas,
- * y accesos a los módulos del sistema.
+ * Dashboard administrativo (RF-19 y RF-20): indicadores de vehículos, conductores
+ * y rutas calculados por el backend, servicios del día y accesos a los módulos.
  */
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe, ServiciosDelDia],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
@@ -49,7 +52,7 @@ export class Dashboard implements OnInit {
 
   readonly cargando = signal(true);
   readonly error = signal<string | null>(null);
-  readonly resultado = signal<ResultadoIndicadores | null>(null);
+  readonly resultado = signal<IndicadoresDashboard | null>(null);
   readonly perfil = signal<PerfilAdministrador | null>(null);
 
   readonly nombre = computed(
@@ -65,7 +68,7 @@ export class Dashboard implements OnInit {
 
   readonly grupos = computed<GrupoIndicadores[]>(() => {
     const r = this.resultado();
-    return r ? armarGrupos(r.datos) : [];
+    return r ? armarGrupos(r) : [];
   });
 
   readonly modulos = [
@@ -149,6 +152,7 @@ function armarGrupos(d: IndicadoresDashboard): GrupoIndicadores[] {
         { etiqueta: 'Suspendidas', valor: d.rutas.suspendidas, color: COLOR.alerta, icono: 'pausa', textoOscuro: true },
       ],
       extra: { etiqueta: 'Con servicio programado', valor: d.rutas.programadas },
+      enlaceExtra: '/programacion',
     },
   ];
 }

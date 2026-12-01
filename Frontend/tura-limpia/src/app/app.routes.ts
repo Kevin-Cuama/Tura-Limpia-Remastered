@@ -1,16 +1,11 @@
 import { Routes } from '@angular/router';
 import { authGuard, invitadoGuard } from './core/guards/auth.guard';
 
-// Módulos que todavía no se construyen: muestran una página "en construcción"
-// para que el menú y los accesos del dashboard (RF-19) ya funcionen.
-const modulosPendientes = [
-  { path: 'vehiculos', titulo: 'Vehículos', requisitos: 'RF-05 y RF-06' },
-  { path: 'conductores', titulo: 'Conductores', requisitos: 'RF-07 y RF-08' },
-  { path: 'barrios', titulo: 'Barrios y sectores', requisitos: 'RF-09' },
-  { path: 'rutas', titulo: 'Rutas', requisitos: 'RF-10 a RF-13' },
-  { path: 'turnos', titulo: 'Turnos', requisitos: 'RF-14' },
-  { path: 'programacion', titulo: 'Programación', requisitos: 'RF-15 a RF-18' },
-];
+/** Página de un módulo cargada solo cuando se visita (lazy loading). */
+const pagina = (titulo: string, cargar: Routes[number]['loadComponent']) => ({
+  title: `${titulo} | Tura Limpia`,
+  loadComponent: cargar,
+});
 
 export const routes: Routes = [
   {
@@ -23,22 +18,99 @@ export const routes: Routes = [
     // Todo lo que está aquí adentro exige sesión iniciada (RF-03)
     path: '',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./layout/panel-layout/panel-layout').then((m) => m.PanelLayout),
+    loadComponent: () => import('./layout/panel-layout/panel-layout').then((m) => m.PanelLayout),
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
         path: 'dashboard',
-        title: 'Panel | Tura Limpia',
-        loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+        ...pagina('Panel', () => import('./features/dashboard/dashboard').then((m) => m.Dashboard)),
       },
-      ...modulosPendientes.map((modulo) => ({
-        path: modulo.path,
-        title: `${modulo.titulo} | Tura Limpia`,
-        data: { titulo: modulo.titulo, requisitos: modulo.requisitos },
-        loadComponent: () =>
-          import('./features/modulo-pendiente/modulo-pendiente').then((m) => m.ModuloPendiente),
-      })),
+
+      // Entrega 2: vehículos y conductores (RF-05 a RF-08)
+      {
+        path: 'vehiculos',
+        ...pagina('Vehículos', () =>
+          import('./features/vehiculos/vehiculos-lista').then((m) => m.VehiculosLista),
+        ),
+      },
+      {
+        path: 'vehiculos/nuevo',
+        ...pagina('Registrar vehículo', () =>
+          import('./features/vehiculos/vehiculo-formulario').then((m) => m.VehiculoFormulario),
+        ),
+      },
+      {
+        path: 'vehiculos/:id',
+        ...pagina('Vehículo', () =>
+          import('./features/vehiculos/vehiculo-formulario').then((m) => m.VehiculoFormulario),
+        ),
+      },
+      {
+        path: 'conductores',
+        ...pagina('Conductores', () =>
+          import('./features/conductores/conductores-lista').then((m) => m.ConductoresLista),
+        ),
+      },
+      {
+        path: 'conductores/nuevo',
+        ...pagina('Registrar conductor', () =>
+          import('./features/conductores/conductor-formulario').then((m) => m.ConductorFormulario),
+        ),
+      },
+      {
+        path: 'conductores/:id',
+        ...pagina('Conductor', () =>
+          import('./features/conductores/conductor-formulario').then((m) => m.ConductorFormulario),
+        ),
+      },
+
+      // Entrega 3: barrios, rutas y mapa (RF-09 a RF-13)
+      {
+        path: 'barrios',
+        ...pagina('Barrios y sectores', () => import('./features/barrios/barrios').then((m) => m.Barrios)),
+      },
+      {
+        path: 'rutas',
+        ...pagina('Rutas', () => import('./features/rutas/rutas-lista').then((m) => m.RutasLista)),
+      },
+      {
+        path: 'rutas/nueva',
+        ...pagina('Crear ruta', () =>
+          import('./features/rutas/ruta-formulario').then((m) => m.RutaFormulario),
+        ),
+      },
+      {
+        path: 'rutas/:id/mapa',
+        ...pagina('Recorrido', () => import('./features/rutas/ruta-mapa').then((m) => m.RutaMapa)),
+      },
+      {
+        path: 'rutas/:id',
+        ...pagina('Ruta', () => import('./features/rutas/ruta-formulario').then((m) => m.RutaFormulario)),
+      },
+
+      // Entrega 4: turnos y programación (RF-14 a RF-18)
+      {
+        path: 'turnos',
+        ...pagina('Turnos', () => import('./features/turnos/turnos').then((m) => m.Turnos)),
+      },
+      {
+        path: 'programacion',
+        ...pagina('Programación', () =>
+          import('./features/programacion/programacion-lista').then((m) => m.ProgramacionLista),
+        ),
+      },
+      {
+        path: 'programacion/nueva',
+        ...pagina('Programar ruta', () =>
+          import('./features/programacion/programacion-formulario').then((m) => m.ProgramacionFormulario),
+        ),
+      },
+      {
+        path: 'programacion/:id',
+        ...pagina('Editar programación', () =>
+          import('./features/programacion/programacion-formulario').then((m) => m.ProgramacionFormulario),
+        ),
+      },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

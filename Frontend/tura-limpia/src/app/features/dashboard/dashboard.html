@@ -21,18 +21,6 @@
   </div>
 }
 
-@if (resultado()?.origen === 'ejemplo') {
-  <div class="aviso aviso--info" role="status">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5v.01" stroke-linecap="round" />
-    </svg>
-    <span>
-      Estás viendo datos de ejemplo. Cuando el backend publique
-      <code>GET /api/v1/dashboard/indicadores</code>, este panel mostrará las cifras reales.
-    </span>
-  </div>
-}
-
 <section class="indicadores" aria-label="Indicadores de la operación" [attr.aria-busy]="cargando()">
   @if (!resultado() && cargando()) {
     @for (i of [1, 2, 3]; track i) {
@@ -92,7 +80,7 @@
                 <rect x="3" y="4" width="10" height="9" rx="1.5" /><path d="M3 7h10M6 2.5v2M10 2.5v2" />
               </svg>
             </span>
-            <span class="leyenda__texto">{{ extra.etiqueta }}</span>
+            <a class="leyenda__texto" [routerLink]="grupo.enlaceExtra">{{ extra.etiqueta }}</a>
             <strong>{{ extra.valor }}</strong>
           </li>
         }
@@ -100,6 +88,16 @@
     </article>
   }
 </section>
+
+@if (resultado(); as r) {
+  <p class="actualizado">
+    {{ r.programaciones.activas }} {{ r.programaciones.activas === 1 ? 'programación activa' : 'programaciones activas' }} ·
+    {{ r.programaciones.serviciosHoy }} {{ r.programaciones.serviciosHoy === 1 ? 'servicio' : 'servicios' }} hoy ·
+    cifras calculadas a las {{ r.generadoEn | date: 'h:mm a' }}
+  </p>
+}
+
+<app-servicios-del-dia />
 
 <section class="modulos" aria-labelledby="titulo-modulos">
   <h2 id="titulo-modulos">Módulos</h2>
