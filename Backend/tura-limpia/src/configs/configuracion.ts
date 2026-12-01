@@ -10,6 +10,8 @@ export class Config {
   static readonly dbUsuario = process.env.DB_USER;
   static readonly dbContrasenna = process.env.DB_PASS;
   static readonly dbBaseDatos = process.env.DB_NAME;
+  static readonly dbUrl = process.env.DATABASE_URL;
+  static readonly dbSSL = process.env.DB_SSL === 'true';
   static readonly jwtSecret = process.env.JWT_SECRET;
   static readonly jwtExpiresIn = process.env.JWT_EXPIRES_IN ?? '8h';
   static readonly bcryptSaltos = Number(process.env.BCRYPT_SALTOS ?? 10);
