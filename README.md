@@ -6,15 +6,17 @@ La solución busca facilitar la organización de los recursos operativos mediant
 
 ---
 
-**Acceso a la plataforma**  
+## 🌐 Acceso a la plataforma
 
-**Enlace: https://github.com/Kevin-Cuama/Tura-Limpia-Remastered**  
+* **Plataforma Web (Frontend en Vercel):** https://tura-limpia.vercel.app
+* **API Backend (Render):** https://tura-limpia-api.onrender.com *(verificación de salud: https://tura-limpia-api.onrender.com/api/v1/salud)*
+* **Repositorio:** https://github.com/Kevin-Cuama/Tura-Limpia-Remastered
+* **Release semana 1:** https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-1
+* **Evidencias de funcionamiento:** [Evidencias/README.md](Evidencias/README.md) (capturas de la semana 1)
+* **Usuario de prueba:** `admin@turalimpia.com` / `Admin12345`
 
-**Release semana 1:** https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-1  
-
-**Evidencias de funcionamiento:** [Evidencias/README.md](Evidencias/README.md) (capturas de la semana 1)  
-
-**Usuario de prueba** [admin@turalimpia.com]/[ Admin12345]
+> [!NOTE]
+> **Aviso sobre el tiempo de carga inicial:** A causa del desuso o la inactividad del enlace (plan gratuito de Render), el servidor backend entra en reposo tras 15 minutos sin actividad; por ello, es posible que la próxima vez que se use la plataforma se demore aproximadamente entre **30 y 50 segundos** en responder mientras el servicio vuelve a iniciar. Una vez activo, el resto de consultas responden con normalidad.
 
 ## ✨Funcionalidades  
 
