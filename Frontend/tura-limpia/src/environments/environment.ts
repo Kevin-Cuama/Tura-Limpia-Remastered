@@ -1,8 +1,8 @@
 // Entorno de producción (ng build).
-// Al desplegar, cambia apiUrl por la URL pública del backend, por ejemplo:
-//   apiUrl: 'https://tura-limpia-backend.up.railway.app/api/v1'
-// y recuerda que el backend debe permitir el dominio del frontend con app.enableCors().
+// En Vercel, las peticiones a /api las reenvía vercel.json al backend público
+// (ver "rewrites"), así el navegador no hace peticiones a otro dominio y no
+// hay problemas de CORS. Si el backend cambia de URL, se cambia en vercel.json.
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:3000/api/v1',
+  apiUrl: '/api/v1',
 };

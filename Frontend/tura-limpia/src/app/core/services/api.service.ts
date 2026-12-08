@@ -3,12 +3,22 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
+  Barrio,
   Conductor,
+  DatosBarrio,
   DatosConductor,
+  DatosProgramacion,
+  DatosRuta,
+  DatosTurno,
   DatosVehiculo,
   EstadoVehiculo,
   FiltrosLista,
+  Programacion,
+  Punto,
+  RespuestaServiciosDelDia,
   ResultadoPaginado,
+  Ruta,
+  Turno,
   Vehiculo,
 } from '../models/api.models';
 
@@ -83,5 +93,59 @@ export class ConductoresApi extends RecursoApi<Conductor, DatosConductor> {
   }
   activar(id: number) {
     return this.accion(id, 'activar');
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class BarriosApi extends RecursoApi<Barrio, DatosBarrio> {
+  protected readonly ruta = 'barrios';
+}
+
+@Injectable({ providedIn: 'root' })
+export class RutasApi extends RecursoApi<Ruta, DatosRuta> {
+  protected readonly ruta = 'rutas';
+  suspender(id: number) {
+    return this.accion(id, 'suspender');
+  }
+  activar(id: number) {
+    return this.accion(id, 'activar');
+  }
+  guardarRecorrido(id: number, puntos: Punto[]) {
+    return this.http.put<{ idRuta: number; puntos: Punto[] }>(`${this.url}/${id}/recorrido`, { puntos });
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class TurnosApi {
+  private readonly http = inject(HttpClient);
+  private readonly url = `${environment.apiUrl}/turnos`;
+
+  listar(): Observable<Turno[]> {
+    return this.http.get<Turno[]>(this.url);
+  }
+  crear(datos: DatosTurno): Observable<Turno> {
+    return this.http.post<Turno>(this.url, datos);
+  }
+  actualizar(id: number, datos: Partial<DatosTurno>): Observable<Turno> {
+    return this.http.patch<Turno>(`${this.url}/${id}`, datos);
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class ProgramacionesApi extends RecursoApi<Programacion, DatosProgramacion> {
+  protected readonly ruta = 'programaciones';
+  desactivar(id: number) {
+    return this.accion(id, 'desactivar');
+  }
+  activar(id: number) {
+    return this.accion(id, 'activar');
+  }
+  cancelar(id: number) {
+    return this.accion(id, 'cancelar');
+  }
+  serviciosDelDia(filtros: FiltrosLista): Observable<RespuestaServiciosDelDia> {
+    return this.http.get<RespuestaServiciosDelDia>(`${environment.apiUrl}/dashboard/servicios-del-dia`, {
+      params: parametros(filtros),
+    });
   }
 }

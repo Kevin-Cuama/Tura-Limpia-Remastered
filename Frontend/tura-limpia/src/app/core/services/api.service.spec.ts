@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ConductoresApi, VehiculosApi } from './api.service';
+import { ProgramacionesApi, RutasApi, VehiculosApi } from './api.service';
 
 describe('Servicios de la API', () => {
   let http: HttpTestingController;
@@ -32,10 +32,24 @@ describe('Servicios de la API', () => {
     peticion.flush({});
   });
 
-  it('desactiva un conductor con PATCH /conductores/:id/desactivar', () => {
-    TestBed.inject(ConductoresApi).desactivar(2).subscribe();
-    const peticion = http.expectOne('/api/v1/conductores/2/desactivar');
-    expect(peticion.request.method).toBe('PATCH');
-    peticion.flush({});
+  it('guarda el recorrido completo con PUT /rutas/:id/recorrido', () => {
+    const puntos = [
+      { latitud: 3.88, longitud: -77.03 },
+      { latitud: 3.885, longitud: -77.025 },
+    ];
+    TestBed.inject(RutasApi).guardarRecorrido(1, puntos).subscribe();
+    const peticion = http.expectOne('/api/v1/rutas/1/recorrido');
+    expect(peticion.request.method).toBe('PUT');
+    expect(peticion.request.body).toEqual({ puntos });
+    peticion.flush({ idRuta: 1, puntos });
+  });
+
+  it('consulta los servicios del día con sus filtros', () => {
+    TestBed.inject(ProgramacionesApi)
+      .serviciosDelDia({ fecha: '2026-12-01', idRuta: '', idConductor: 3, idVehiculo: '' })
+      .subscribe();
+    const peticion = http.expectOne((r) => r.url === '/api/v1/dashboard/servicios-del-dia');
+    expect(peticion.request.params.keys()).toEqual(['fecha', 'idConductor']);
+    peticion.flush({ fecha: '2026-12-01', diaSemana: 'MARTES', total: 0, servicios: [] });
   });
 });

@@ -20,10 +20,10 @@ export const models = [
   Vehiculo,
   Conductor,
   Barrio,
-  Turno,
   Ruta,
   RutaBarrio,
   PuntoRuta,
+  Turno,
   Programacion,
   ProgramacionDia,
 ];
@@ -31,32 +31,31 @@ export const models = [
 export const TURADB = {
   provide: 'SEQUELIZE_CITAS',
   useFactory: async () => {
-    const opcionesSSL = Config.dbSSL
-      ? {
-          ssl: {
-            require: true,
-            rejectUnauthorized: true,
-          },
-        }
-      : {};
+    const opciones = {
+      dialect: 'postgres' as const,
+      dialectOptions: {
+        multipleStatements: true,
+        useUTC: false,
+        dateStrings: true,
+        typeCast: true,
+        // Bases en la nube (Render, Railway, Neon) exigen SSL: DB_SSL=true
+        ...(Config.dbSsl ? { ssl: { require: true, rejectUnauthorized: false } } : {}),
+      },
+      timezone: 'America/Bogota',
+      logging: false,
+    };
 
-const opcionesSequelize = {
-  dialect: 'postgres' as const,
-  dialectOptions: opcionesSSL,
-  timezone: 'America/Bogota',
-};
-
-const sequelize = Config.dbUrl
-  ? new Sequelize(Config.dbUrl, opcionesSequelize)
-  : new Sequelize({
-      ...opcionesSequelize,
-      host: Config.dbHost,
-      port: Config.dbPuerto,
-      username: Config.dbUsuario,
-      password: Config.dbContrasenna,
-      database: Config.dbBaseDatos,
-    });
-
+    // En la nube se usa DATABASE_URL; en local, los datos sueltos del .env.
+    const sequelize = Config.dbUrl
+      ? new Sequelize(Config.dbUrl, opciones)
+      : new Sequelize({
+          ...opciones,
+          host: Config.dbHost,
+          port: Config.dbPuerto,
+          username: Config.dbUsuario,
+          password: Config.dbContrasenna,
+          database: Config.dbBaseDatos,
+        });
 
     sequelize.addModels(models);
 
@@ -65,10 +64,7 @@ const sequelize = Config.dbUrl
       await sequelize.authenticate();
 
       console.log('Conexión exitosa con PostgreSQL');
-      console.log(
-        'Modo de conexión:',
-        Config.dbUrl ? 'DATABASE_URL' : 'Variables locales',
-      );
+      console.log('Base de datos:', Config.dbUrl ? '(DATABASE_URL)' : Config.dbBaseDatos);
     } catch (error) {
       console.error('Error al conectar con PostgreSQL:', error);
       throw error;
@@ -77,3 +73,4 @@ const sequelize = Config.dbUrl
     return sequelize;
   },
 };
+

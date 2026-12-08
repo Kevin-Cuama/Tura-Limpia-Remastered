@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/tura-limpia/browser",
+  "rewrites": [
+    { "source": "/api/:ruta*", "destination": "https://tura-limpia-api.onrender.com/api/:ruta*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

@@ -1,0 +1,33 @@
+.servicios {
+  display: grid;
+  gap: 1rem;
+}
+
+.servicios__cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  h2 {
+    font-size: var(--t-lg);
+  }
+
+  p {
+    color: var(--tinta-2);
+    margin-top: 0.25rem;
+  }
+}
+
+.servicios__dias {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.advertencia {
+  display: block;
+  margin-top: 0.25rem;
+  color: #6b4a00;
+  font-size: 0.8125rem;
+}

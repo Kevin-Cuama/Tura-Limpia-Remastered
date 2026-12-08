@@ -7,15 +7,6 @@ const pagina = (titulo: string, cargar: Routes[number]['loadComponent']) => ({
   loadComponent: cargar,
 });
 
-// Módulos que todavía no se construyen: muestran una página "en construcción"
-// para que el menú y los accesos del dashboard ya funcionen.
-const modulosPendientes = [
-  { path: 'barrios', titulo: 'Barrios y sectores', requisitos: 'RF-09' },
-  { path: 'rutas', titulo: 'Rutas', requisitos: 'RF-10 a RF-13' },
-  { path: 'turnos', titulo: 'Turnos', requisitos: 'RF-14' },
-  { path: 'programacion', titulo: 'Programación', requisitos: 'RF-15 a RF-18' },
-];
-
 export const routes: Routes = [
   {
     path: 'login',
@@ -73,14 +64,53 @@ export const routes: Routes = [
         ),
       },
 
-      // Entregas 3 y 4: se construyen en los siguientes sprints
-      ...modulosPendientes.map((modulo) => ({
-        path: modulo.path,
-        title: `${modulo.titulo} | Tura Limpia`,
-        data: { titulo: modulo.titulo, requisitos: modulo.requisitos },
-        loadComponent: () =>
-          import('./features/modulo-pendiente/modulo-pendiente').then((m) => m.ModuloPendiente),
-      })),
+      // Entrega 3: barrios, rutas y mapa (RF-09 a RF-13)
+      {
+        path: 'barrios',
+        ...pagina('Barrios y sectores', () => import('./features/barrios/barrios').then((m) => m.Barrios)),
+      },
+      {
+        path: 'rutas',
+        ...pagina('Rutas', () => import('./features/rutas/rutas-lista').then((m) => m.RutasLista)),
+      },
+      {
+        path: 'rutas/nueva',
+        ...pagina('Crear ruta', () =>
+          import('./features/rutas/ruta-formulario').then((m) => m.RutaFormulario),
+        ),
+      },
+      {
+        path: 'rutas/:id/mapa',
+        ...pagina('Recorrido', () => import('./features/rutas/ruta-mapa').then((m) => m.RutaMapa)),
+      },
+      {
+        path: 'rutas/:id',
+        ...pagina('Ruta', () => import('./features/rutas/ruta-formulario').then((m) => m.RutaFormulario)),
+      },
+
+      // Entrega 4: turnos y programación (RF-14 a RF-18)
+      {
+        path: 'turnos',
+        ...pagina('Turnos', () => import('./features/turnos/turnos').then((m) => m.Turnos)),
+      },
+      {
+        path: 'programacion',
+        ...pagina('Programación', () =>
+          import('./features/programacion/programacion-lista').then((m) => m.ProgramacionLista),
+        ),
+      },
+      {
+        path: 'programacion/nueva',
+        ...pagina('Programar ruta', () =>
+          import('./features/programacion/programacion-formulario').then((m) => m.ProgramacionFormulario),
+        ),
+      },
+      {
+        path: 'programacion/:id',
+        ...pagina('Editar programación', () =>
+          import('./features/programacion/programacion-formulario').then((m) => m.ProgramacionFormulario),
+        ),
+      },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },
