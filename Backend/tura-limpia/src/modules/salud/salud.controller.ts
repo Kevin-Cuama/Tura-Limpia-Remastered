@@ -9,6 +9,12 @@ import { Sequelize } from 'sequelize-typescript';
 export class SaludController {
   constructor(@Inject('SEQUELIZE_CITAS') private readonly sequelize: Sequelize) {}
 
+  /**
+   * Comprueba la conexión con la base de datos (sequelize.authenticate()).
+   * Si PostgreSQL responde, devuelve estado "ok" y la hora del servidor;
+   * si no, la petición falla con error 500 y el proveedor sabe que algo anda mal.
+   * No pide token porque la usan herramientas externas.
+   */
   @Get()
   async salud() {
     await this.sequelize.authenticate();
