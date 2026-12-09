@@ -3,7 +3,15 @@ import { limiteYDesplazamiento } from '../../../core/dtos/paginacion.dto.js';
 import { ListarConductoresDto } from '../dtos/conductor.dto.js';
 import { Conductor } from '../models/conductor.model.js';
 
+/**
+ * Consultas a la tabla conductor. Los servicios no usan Sequelize directamente:
+ * siempre pasan por aquí.
+ */
 export class ConductorRepository {
+  /**
+   * Lista con búsqueda por nombres, apellidos, documento o licencia (sin
+   * distinguir mayúsculas), filtro por estado, orden alfabético y paginación.
+   */
   static listar(filtros: ListarConductoresDto) {
     const where: WhereOptions = {};
     if (filtros.buscar) {
@@ -29,10 +37,15 @@ export class ConductorRepository {
     });
   }
 
+  /** Busca un conductor por su id; devuelve null si no existe. */
   static buscarPorId(id: number) {
     return Conductor.findByPk(id);
   }
 
+  /**
+   * Busca otro conductor con el mismo documento o la misma licencia, sin contar
+   * el conductor excluirId (el que se está editando).
+   */
   static buscarPorCampo(
     campo: 'numeroDocumento' | 'numeroLicencia',
     valor: string,
@@ -43,6 +56,7 @@ export class ConductorRepository {
     });
   }
 
+  /** Inserta un conductor nuevo en la base de datos. */
   static crear(datos: Partial<Conductor>) {
     return Conductor.create(datos);
   }
