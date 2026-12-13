@@ -6,8 +6,10 @@ import {
   Post,
   Req,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { AdministradorGuard } from '../../../core/guards/administrador.guard.js';
+import { LimiteIntentosInterceptor } from '../../../core/interceptors/limite-intentos.interceptor.js';
 import type { RequestAutenticado } from '../../../core/interfaces/payload-jwt.interface.js';
 import { IniciarSesionDto } from '../dtos/iniciar-sesion.dto.js';
 import { AutenticacionService } from '../services/autenticacion.service.js';
@@ -18,6 +20,8 @@ export class AutenticacionController {
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
+  // Máximo 5 intentos fallidos por minuto para el mismo correo y la misma IP.
+  @UseInterceptors(LimiteIntentosInterceptor)
   iniciarSesion(@Body() parametros: IniciarSesionDto) {
     return this.autenticacionService.iniciarSesion(
       parametros.correo,
