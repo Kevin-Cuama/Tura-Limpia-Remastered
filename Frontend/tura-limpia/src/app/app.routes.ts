@@ -111,7 +111,14 @@ export const routes: Routes = [
           import('./features/programacion/programacion-formulario').then((m) => m.ProgramacionFormulario),
         ),
       },
+
+      // Cualquier otra dirección: página "No encontrada" (antes mandaba al panel sin avisar)
+      {
+        path: '**',
+        ...pagina('Página no encontrada', () =>
+          import('./features/no-encontrada/no-encontrada').then((m) => m.NoEncontrada),
+        ),
+      },
     ],
   },
-  { path: '**', redirectTo: 'dashboard' },
 ];
