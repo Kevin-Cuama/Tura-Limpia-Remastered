@@ -31,6 +31,19 @@
   --fondo-error: #fbeaea;
   --texto-info: #1d4f7d;
   --fondo-info: #e7f0f8;
+  --texto-exito: #145214;
+  --fondo-exito: #e4f4e4;
+  --texto-alerta: #6b4a00;
+  --fondo-alerta: #fdf1d6;
+  --fondo-transito: #e3edf7;
+  --fondo-neutro: #eef2f1;
+  --borde-peligro: #e3b5b5;
+
+  /* Superficies de controles y tablas */
+  --acento: var(--mangle-600);
+  --campo: #fff;
+  --tabla-cabeza: #f3f6f5;
+  --tabla-hover: #f6f9f8;
 
   /* Tipografía (escala 1.25) */
   --fuente: 'Barlow', system-ui, sans-serif;
@@ -47,9 +60,56 @@
   --radio-panel: 14px;
   --radio-control: 8px;
 
-  --foco: 0 0 0 3px var(--superficie), 0 0 0 5px var(--mangle-600);
+  --foco: 0 0 0 3px var(--superficie), 0 0 0 5px var(--acento);
 
   color-scheme: light;
+}
+
+/* ---------- Modo oscuro ----------
+   Solo cambian las variables: los componentes usan var(--…),
+   así que todo el panel se adapta sin tocar cada pantalla.
+   El menú lateral y la pantalla de inicio ya son oscuros y no cambian. */
+@mixin tema-oscuro {
+  --concreto: #0e1918;
+  --superficie: #16231f;
+  --tinta: #e4edea;
+  --tinta-2: #b2c3bf;
+  --tinta-3: #8b9e9a;
+  --linea: #35504b;
+  --linea-suave: #26393a;
+  --acento: #6cc4b5;
+  --campo: #1c2c29;
+  --tabla-cabeza: #1d2e2b;
+  --tabla-hover: #1f322f;
+  --texto-error: #ff9c9c;
+  --fondo-error: #3a1d1d;
+  --texto-info: #9cc8f2;
+  --fondo-info: #172a3d;
+  --texto-exito: #8fdc8f;
+  --fondo-exito: #173219;
+  --texto-alerta: #f5cf73;
+  --fondo-alerta: #3a2f12;
+  --fondo-transito: #172a3d;
+  --fondo-neutro: #24332f;
+  --borde-peligro: #7a3a3a;
+
+  color-scheme: dark;
+}
+
+/* Automático: si el sistema (Windows, Android, iOS…) está en modo oscuro,
+   salvo que el usuario haya elegido "claro" con el botón de la barra superior.
+   Solo en pantalla: al imprimir siempre se usan los colores claros */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    @include tema-oscuro;
+  }
+}
+
+/* Elegido con el botón de la barra superior (TemaService) */
+@media screen {
+  :root[data-tema='oscuro'] {
+    @include tema-oscuro;
+  }
 }
 
 *,
@@ -88,7 +148,7 @@ p {
 }
 
 a {
-  color: var(--mangle-600);
+  color: var(--acento);
 }
 
 :focus-visible {
@@ -198,7 +258,7 @@ a {
 .boton--peligro {
   background: transparent;
   color: var(--texto-error);
-  border-color: #e3b5b5;
+  border-color: var(--borde-peligro);
 
   &:hover:not(:disabled) {
     background: var(--fondo-error);
@@ -216,7 +276,7 @@ a {
   border: 0;
   padding: 0;
   min-height: 0;
-  color: var(--mangle-600);
+  color: var(--acento);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -305,7 +365,7 @@ a {
     padding: 0 0.75rem;
     font: 400 var(--t-base) var(--fuente);
     color: var(--tinta);
-    background: #fff;
+    background: var(--campo);
     border: 1px solid var(--linea);
     border-radius: var(--radio-control);
 
@@ -383,7 +443,7 @@ fieldset.campo {
     padding: 0 0.75rem;
     border: 1px solid var(--linea);
     border-radius: 999px;
-    background: #fff;
+    background: var(--campo);
     cursor: pointer;
     font-weight: 500;
     user-select: none;
@@ -430,7 +490,7 @@ fieldset.campo {
   th {
     font-weight: 600;
     color: var(--tinta-2);
-    background: #f3f6f5;
+    background: var(--tabla-cabeza);
     white-space: nowrap;
   }
 
@@ -439,7 +499,7 @@ fieldset.campo {
   }
 
   tbody tr:hover {
-    background: #f6f9f8;
+    background: var(--tabla-hover);
   }
 
   .num {
@@ -484,7 +544,7 @@ fieldset.campo {
   font-size: var(--t-sm);
   font-weight: 600;
   white-space: nowrap;
-  background: #eef2f1;
+  background: var(--fondo-neutro);
   color: var(--tinta);
 
   &::before {
@@ -497,17 +557,17 @@ fieldset.campo {
 }
 
 .estado--bien {
-  background: #e4f4e4;
+  background: var(--fondo-exito);
   &::before { background: var(--estado-bien); }
 }
 
 .estado--transito {
-  background: #e3edf7;
+  background: var(--fondo-transito);
   &::before { background: var(--estado-transito); }
 }
 
 .estado--alerta {
-  background: #fdf1d6;
+  background: var(--fondo-alerta);
   &::before { background: var(--estado-alerta); }
 }
 
@@ -518,13 +578,13 @@ fieldset.campo {
 }
 
 .aviso--exito {
-  background: #e4f4e4;
-  color: #145214;
+  background: var(--fondo-exito);
+  color: var(--texto-exito);
 }
 
 .aviso--alerta {
-  background: #fdf1d6;
-  color: #6b4a00;
+  background: var(--fondo-alerta);
+  color: var(--texto-alerta);
 }
 
 .aviso ul {
