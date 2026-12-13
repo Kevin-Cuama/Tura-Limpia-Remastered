@@ -163,7 +163,8 @@
   }
 }
 
-.barra__menu {
+.barra__menu,
+.barra__tema {
   display: none;
   width: 44px;
   height: 44px;
@@ -177,6 +178,15 @@
   svg {
     width: 22px;
     height: 22px;
+  }
+}
+
+/* Botón de tema: siempre visible, mismo tamaño que el del menú */
+.barra__tema {
+  display: grid;
+
+  &:hover {
+    border-color: var(--tinta-3);
   }
 }
 
@@ -247,7 +257,7 @@
     display: none;
   }
 
-  .barra .boton {
+  .barra__tema {
     margin-left: auto;
   }
 }

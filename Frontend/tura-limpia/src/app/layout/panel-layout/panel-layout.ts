@@ -6,6 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../core/services/auth.service';
 import { Avisos } from '../../shared/avisos/avisos';
 import { Confirmar } from '../../shared/confirmar/confirmar';
+import { TemaService } from '../../shared/tema.service';
 
 export interface EnlaceMenu {
   ruta: string;
@@ -24,6 +25,8 @@ export interface EnlaceMenu {
 })
 export class PanelLayout {
   private readonly auth = inject(AuthService);
+
+  readonly tema = inject(TemaService);
 
   readonly administrador = this.auth.administrador;
   readonly hoy = new Date();
