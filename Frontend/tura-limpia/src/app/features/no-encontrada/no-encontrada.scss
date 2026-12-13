@@ -1,0 +1,36 @@
+.no-encontrada {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-width: 560px;
+  margin: 3rem auto 0;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+
+  svg {
+    width: 72px;
+    height: 72px;
+    color: var(--tinta-3);
+  }
+
+  h1 {
+    font-size: var(--t-xl);
+  }
+
+  p {
+    color: var(--tinta-2);
+  }
+
+  code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: var(--fondo-neutro);
+    color: var(--tinta);
+    word-break: break-all;
+  }
+
+  .acciones {
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+}

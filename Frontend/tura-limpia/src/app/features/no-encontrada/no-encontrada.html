@@ -1,0 +1,19 @@
+<section class="no-encontrada panel-blanco">
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M10 50 V32 H32 V14 H54" fill="none" stroke="currentColor" stroke-width="5"
+      stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10" />
+    <circle cx="10" cy="50" r="6" fill="var(--senal)" />
+    <path d="M47 7 l14 14 M61 7 l-14 14" stroke="var(--estado-critico)" stroke-width="5" stroke-linecap="round" />
+  </svg>
+
+  <h1>Página no encontrada</h1>
+  <p>
+    La dirección <code>{{ direccion }}</code> no existe en el panel.
+    Puede que esté mal escrita o que la página se haya movido.
+  </p>
+
+  <div class="acciones">
+    <a class="boton boton--principal" routerLink="/dashboard">Ir al panel</a>
+    <button class="boton boton--secundario" type="button" (click)="volver()">Volver a la página anterior</button>
+  </div>
+</section>
