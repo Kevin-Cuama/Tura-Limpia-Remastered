@@ -50,7 +50,7 @@
   }
 
   <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
-    <table class="tabla">
+    <table class="tabla tabla--tarjetas">
       <thead>
         <tr>
           <th scope="col">Ruta</th>
@@ -66,13 +66,13 @@
       <tbody>
         @for (p of resultado()?.datos ?? []; track p.id) {
           <tr [class.fila-inactiva]="p.estado !== 'ACTIVA'">
-            <td><strong>{{ p.ruta.nombre }}</strong><span class="sub">{{ p.ruta.tipoServicio }}</span></td>
-            <td>{{ p.vehiculo.placa }}</td>
-            <td>{{ p.conductor.nombreCompleto }}</td>
-            <td>{{ p.turno.horaInicio }} – {{ p.turno.horaFin }}<span class="sub">{{ p.turno.nombre }}</span></td>
-            <td>{{ diasCortos(p.dias) }}</td>
-            <td>{{ p.fecha + 'T12:00:00' | date: 'd MMM y' }}</td>
-            <td><span [class]="'estado estado--' + etiqueta[p.estado].tono">{{ etiqueta[p.estado].texto }}</span></td>
+            <td data-etiqueta="Ruta"><strong>{{ p.ruta.nombre }}</strong><span class="sub">{{ p.ruta.tipoServicio }}</span></td>
+            <td data-etiqueta="Vehículo">{{ p.vehiculo.placa }}</td>
+            <td data-etiqueta="Conductor">{{ p.conductor.nombreCompleto }}</td>
+            <td data-etiqueta="Horario">{{ p.turno.horaInicio }} – {{ p.turno.horaFin }}<span class="sub">{{ p.turno.nombre }}</span></td>
+            <td data-etiqueta="Días">{{ diasCortos(p.dias) }}</td>
+            <td data-etiqueta="Desde">{{ p.fecha + 'T12:00:00' | date: 'd MMM y' }}</td>
+            <td data-etiqueta="Estado"><span [class]="'estado estado--' + etiqueta[p.estado].tono">{{ etiqueta[p.estado].texto }}</span></td>
             <td>
               <div class="acciones">
                 <a class="boton boton--secundario boton--chico" [routerLink]="['/rutas', p.ruta.id, 'mapa']">Mapa</a>
