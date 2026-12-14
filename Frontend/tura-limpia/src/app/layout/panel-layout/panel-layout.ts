@@ -6,7 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../core/services/auth.service';
 import { Avisos } from '../../shared/avisos/avisos';
 import { Confirmar } from '../../shared/confirmar/confirmar';
-import { TemaService } from '../../shared/tema.service';
+import { BotonTema } from '../../shared/boton-tema/boton-tema';
 import { cargando } from '../../core/interceptors/carga.interceptor';
 
 export interface EnlaceMenu {
@@ -20,14 +20,13 @@ export interface EnlaceMenu {
  */
 @Component({
   selector: 'app-panel-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, DatePipe, Avisos, Confirmar],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, DatePipe, Avisos, Confirmar, BotonTema],
   templateUrl: './panel-layout.html',
   styleUrl: './panel-layout.scss',
 })
 export class PanelLayout {
   private readonly auth = inject(AuthService);
 
-  readonly tema = inject(TemaService);
   readonly cargando = cargando;
 
   readonly administrador = this.auth.administrador;

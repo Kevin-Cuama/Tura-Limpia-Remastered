@@ -29,6 +29,7 @@ Cierre: lunes 14 de diciembre de 2026. Release [`semana-4`](https://github.com/K
 ### Frontend
 
 - **Modo oscuro** automático según el sistema y **botón** en la barra superior para elegir claro u oscuro; la elección se recuerda. (Kevin Cuama)
+- **Botón de tema también en el inicio de sesión:** se puede elegir claro u oscuro antes de entrar y la elección se mantiene al iniciar sesión; mientras no se elija, sigue al sistema aunque cambie con la página abierta. (Harold Arroyo)
 - **Página "No encontrada"** para las direcciones del panel que no existen; antes mandaba al dashboard sin avisar. (Kevin Cuama)
 - **Indicador de carga** mientras el servidor responde, con un aviso si tarda (por ejemplo, cuando Render está despertando). (Kevin Cuama)
 - **Accesibilidad:** enlace "Saltar al contenido", el foco pasa a la página nueva al navegar y Escape cierra el menú del celular. (Kevin Cuama)
@@ -43,7 +44,7 @@ Cierre: lunes 14 de diciembre de 2026. Release [`semana-4`](https://github.com/K
 | --- | --- | --- |
 | Pruebas unitarias del backend (`npm test`) | 65 | **103** |
 | Pruebas e2e del backend (`npm run test:e2e`) | 34 | **37** |
-| Pruebas del frontend (`npx ng test --watch=false`) | 21 | **21** |
+| Pruebas del frontend (`npx ng test --watch=false`) | 21 | **23** |
 | Colección de Postman (Newman) | 48 peticiones, 53 comprobaciones | **48 peticiones, 53 comprobaciones** |
 | Casos de prueba manuales | — | **32** |
 | Criterios de aceptación | 28 | **33** |
@@ -51,7 +52,7 @@ Cierre: lunes 14 de diciembre de 2026. Release [`semana-4`](https://github.com/K
 - Pruebas unitarias nuevas: dashboard (6) y rutas inexistentes (2) de Rodrigo Pérez; barrios (7) y conductores (de 5 a 12) de Johan Grueso; límite de intentos (5), rutas (de 3 a 11) y salud (3) de Harold Arroyo.
 - Pruebas e2e nuevas: límite de intentos contra la API completa (3), de Harold Arroyo.
 - Casos de prueba manuales, criterios de aceptación V-002 y reporte de pruebas V-002, de Geraldine Valencia.
-- Las mejoras del frontend se verificaron en el navegador, en computador y en celular (reporte de pruebas V-002, sección 5); las 21 pruebas del frontend siguen pasando.
+- Las mejoras del frontend se verificaron en el navegador, en computador y en celular (reporte de pruebas V-002, sección 5); las 21 pruebas del frontend siguen pasando y se agregaron 2 del botón de tema (23 en total).
 
 ### Documentación del proyecto
 

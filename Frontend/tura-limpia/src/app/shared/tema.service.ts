@@ -6,8 +6,10 @@ const CLAVE = 'tura-limpia.tema';
 
 /**
  * Tema de colores del panel (claro u oscuro).
- * - Si el usuario nunca lo ha cambiado, se sigue el tema del sistema.
- * - Si lo cambia con el botón, se guarda en el navegador y se recuerda al volver.
+ * - Si el usuario nunca lo ha cambiado, se sigue el tema del sistema, también si
+ *   el sistema cambia mientras la página está abierta.
+ * - Si lo cambia con el botón (en el inicio de sesión o en el panel), se guarda en
+ *   el navegador y se recuerda al volver; desde ahí manda la elección del usuario.
  * El tema se aplica con el atributo data-tema de <html>; los colores están en styles.scss.
  */
 @Injectable({ providedIn: 'root' })
@@ -22,6 +24,13 @@ export class TemaService {
     } else {
       this.actual.set(sistemaEnOscuro() ? 'oscuro' : 'claro');
     }
+
+    // Mientras el usuario no elija, el botón muestra el tema que el sistema tenga en cada momento
+    consultaSistema()?.addEventListener('change', (evento) => {
+      if (!leerGuardado()) {
+        this.actual.set(evento.matches ? 'oscuro' : 'claro');
+      }
+    });
   }
 
   /** Pasa de claro a oscuro o al revés, y lo recuerda. */
@@ -50,6 +59,10 @@ function leerGuardado(): Tema | null {
   }
 }
 
+function consultaSistema(): MediaQueryList | null {
+  return typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+}
+
 function sistemaEnOscuro(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+  return consultaSistema()?.matches ?? false;
 }
