@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { RespuestaServiciosDelDia } from '../../../core/models/api.models';
@@ -16,8 +16,7 @@ import { OpcionesProgramacion } from '../../programacion/opciones-programacion';
   selector: 'app-servicios-del-dia',
   imports: [RouterLink, DatePipe],
   templateUrl: './servicios-del-dia.html',
-  // En el celular la tabla se ve como tarjetas
-  styleUrls: ['./servicios-del-dia.scss', '../../../shared/tabla-tarjetas.scss'],
+  styleUrl: './servicios-del-dia.scss',
 })
 export class ServiciosDelDia implements OnInit {
   private readonly api = inject(ProgramacionesApi);
@@ -30,18 +29,6 @@ export class ServiciosDelDia implements OnInit {
   readonly respuesta = signal<RespuestaServiciosDelDia | null>(null);
   readonly cargando = signal(false);
   readonly error = signal<string | null>(null);
-
-  /** Filtros aplicados en palabras, para que la hoja impresa diga qué incluye. */
-  readonly filtrosTexto = computed(() => {
-    const f = this.filtros();
-    const partes = [
-      f.idRuta && `ruta ${this.opciones.rutas().find((r) => r.id === Number(f.idRuta))?.nombre ?? ''}`,
-      f.idConductor &&
-        `conductor ${this.opciones.conductores().find((c) => c.id === Number(f.idConductor))?.nombreCompleto ?? ''}`,
-      f.idVehiculo && `vehículo ${this.opciones.vehiculos().find((v) => v.id === Number(f.idVehiculo))?.placa ?? ''}`,
-    ];
-    return partes.filter(Boolean).join(', ');
-  });
 
   ngOnInit() {
     this.opciones.cargar();
@@ -66,18 +53,6 @@ export class ServiciosDelDia implements OnInit {
   filtrar(campo: keyof ReturnType<typeof this.filtros>, valor: string) {
     this.filtros.update((f) => ({ ...f, [campo]: valor || (campo === 'fecha' ? this.hoy : '') }));
     this.cargar();
-  }
-
-  /**
-   * Imprime solo los servicios del día en una hoja limpia: sin menú, sin filtros y sin botones.
-   * La clase en <body> activa los estilos de impresión de servicios-del-dia.scss.
-   */
-  imprimir() {
-    document.body.classList.add('imprimiendo-servicios');
-    window.addEventListener('afterprint', () => document.body.classList.remove('imprimiendo-servicios'), {
-      once: true,
-    });
-    window.print();
   }
 
   moverDia(dias: number) {
