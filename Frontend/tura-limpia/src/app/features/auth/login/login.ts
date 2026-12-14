@@ -2,6 +2,7 @@ import { Component, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { BotonTema } from '../../../shared/boton-tema/boton-tema';
 
 /**
  * Pantalla de inicio de sesión (RF-01).
@@ -10,7 +11,7 @@ import { AuthService } from '../../../core/services/auth.service';
  */
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BotonTema],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })

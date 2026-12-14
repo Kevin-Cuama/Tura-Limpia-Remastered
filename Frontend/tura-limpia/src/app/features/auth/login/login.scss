@@ -116,9 +116,17 @@
 
 /* ---------- Formulario ---------- */
 .acceso {
+  position: relative;
   display: grid;
   place-items: center;
   padding: 3rem 1.5rem;
+}
+
+/* Botón de tema en la esquina superior derecha */
+.acceso__tema {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
 }
 
 .formulario {
@@ -263,6 +271,7 @@
 
   .acceso {
     place-items: start center;
-    padding-top: 2rem;
+    /* Deja espacio para el botón de tema, que queda arriba a la derecha */
+    padding-top: 4.5rem;
   }
 }
