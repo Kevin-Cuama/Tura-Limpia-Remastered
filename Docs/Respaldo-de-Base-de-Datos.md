@@ -51,6 +51,11 @@ Sirve para revisar los datos publicados sin tocar Neon, o para trabajar con los 
 Solo si se dañaron los datos publicados. **Reemplaza todas las tablas**, así que primero conviene sacar un respaldo de cómo está la base en ese momento (paso 2).
 
 ```
+> ⚠️ **Advertencia:** La opción `--clean` elimina objetos existentes
+> de la base de datos de destino. Antes de restaurar, confirme
+> la base seleccionada, tenga un respaldo reciente y cuente
+> con autorización. Nunca ejecute este comando sobre la
+> base de datos anterior del proyecto.
 pg_restore --clean --if-exists --no-owner --no-privileges -d "postgresql://usuario:contraseña@ep-xxxx.us-east-2.aws.neon.tech/tura_limpia?sslmode=require" tura_limpia_2026-12-10.dump
 ```
 
