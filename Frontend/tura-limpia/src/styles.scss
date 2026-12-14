@@ -152,7 +152,10 @@ a {
 }
 
 :focus-visible {
-  outline: none;
+  /* El contorno transparente no se ve normalmente, pero sí en el modo de alto
+     contraste de Windows, donde las sombras (box-shadow) desaparecen */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   box-shadow: var(--foco);
   border-radius: 4px;
 }
