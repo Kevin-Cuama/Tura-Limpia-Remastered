@@ -14,6 +14,8 @@ import { Paginador } from '../../shared/paginador/paginador';
   selector: 'app-conductores-lista',
   imports: [RouterLink, Paginador, DatePipe],
   templateUrl: './conductores-lista.html',
+  // En el celular la tabla se ve como tarjetas
+  styleUrls: ['../../shared/tabla-tarjetas.scss'],
 })
 export class ConductoresLista implements OnInit {
   private readonly api = inject(ConductoresApi);

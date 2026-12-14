@@ -28,7 +28,7 @@
   }
 
   <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
-    <table class="tabla">
+    <table class="tabla tabla--tarjetas">
       <thead>
         <tr>
           <th scope="col">Conductor</th>
@@ -42,16 +42,16 @@
       <tbody>
         @for (c of resultado()?.datos ?? []; track c.id) {
           <tr [class.fila-inactiva]="c.estado === 'INACTIVO'">
-            <td><strong>{{ c.nombreCompleto }}</strong></td>
-            <td>{{ c.numeroDocumento }}</td>
-            <td>{{ c.numeroLicencia }} <span class="sub">Categoría {{ c.categoriaLicencia }}</span></td>
-            <td>
+            <td data-etiqueta="Conductor"><strong>{{ c.nombreCompleto }}</strong></td>
+            <td data-etiqueta="Documento">{{ c.numeroDocumento }}</td>
+            <td data-etiqueta="Licencia">{{ c.numeroLicencia }} <span class="sub">Categoría {{ c.categoriaLicencia }}</span></td>
+            <td data-etiqueta="Vencimiento">
               {{ c.vencimientoLicencia + 'T12:00:00' | date: 'd MMM y' }}
               @if (!c.licenciaVigente) {
                 <span class="estado estado--critico">Vencida</span>
               }
             </td>
-            <td>
+            <td data-etiqueta="Estado">
               <span [class]="'estado estado--' + etiqueta[c.estado].tono">{{ etiqueta[c.estado].texto }}</span>
             </td>
             <td>
