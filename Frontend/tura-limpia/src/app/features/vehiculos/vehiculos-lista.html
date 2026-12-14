@@ -4,7 +4,15 @@
       <h1>Vehículos</h1>
       <p>Registra los vehículos de recolección y actualiza su estado operativo.</p>
     </div>
-    <a class="boton boton--principal" routerLink="/vehiculos/nuevo">Registrar vehículo</a>
+    <div class="acciones">
+      <button class="boton boton--secundario" type="button" (click)="exportar()" [disabled]="exportando()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        {{ exportando() ? 'Preparando…' : 'Descargar CSV' }}
+      </button>
+      <a class="boton boton--principal" routerLink="/vehiculos/nuevo">Registrar vehículo</a>
+    </div>
   </header>
 
   <div class="filtros">

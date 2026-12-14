@@ -5,6 +5,7 @@ import { VehiculosApi } from '../../core/services/api.service';
 import { AvisosService } from '../../shared/avisos/avisos.service';
 import { ConfirmarService } from '../../shared/confirmar/confirmar.service';
 import { leerError } from '../../shared/errores';
+import { ColumnaCsv, descargarCsv, fechaParaArchivo, traerTodos } from '../../shared/exportar-csv';
 import { ESTADO_VEHICULO } from '../../shared/etiquetas';
 import { Paginador } from '../../shared/paginador/paginador';
 
@@ -31,6 +32,7 @@ export class VehiculosLista implements OnInit {
   readonly resultado = signal<ResultadoPaginado<Vehiculo> | null>(null);
   readonly cargando = signal(false);
   readonly error = signal<string | null>(null);
+  readonly exportando = signal(false);
   private espera?: ReturnType<typeof setTimeout>;
 
   ngOnInit() {
@@ -88,6 +90,36 @@ export class VehiculosLista implements OnInit {
         this.cargar();
       },
     });
+  }
+
+  /** Descarga en CSV todos los vehículos que cumplen los filtros actuales (no solo la página visible). */
+  async exportar() {
+    this.exportando.set(true);
+    try {
+      const vehiculos = await traerTodos((paginaActual, paginasRegistro) =>
+        this.api.listar({
+          paginaActual,
+          paginasRegistro,
+          buscar: this.buscar(),
+          estadoOperativo: this.estado(),
+          activo: this.activo(),
+        }),
+      );
+      const columnas: ColumnaCsv<Vehiculo>[] = [
+        { titulo: 'Placa', valor: (v) => v.placa },
+        { titulo: 'Marca', valor: (v) => v.marca },
+        { titulo: 'Modelo', valor: (v) => v.modelo },
+        { titulo: 'Capacidad (m³)', valor: (v) => String(v.capacidad).replace('.', ',') },
+        { titulo: 'Estado operativo', valor: (v) => ESTADO_VEHICULO[v.estadoOperativo].texto },
+        { titulo: 'Registro', valor: (v) => (v.activo ? 'Activo' : 'Desactivado') },
+      ];
+      descargarCsv(`vehiculos-${fechaParaArchivo()}.csv`, columnas, vehiculos);
+      this.avisos.exito(`Se descargaron ${vehiculos.length} vehículos.`);
+    } catch (e) {
+      this.avisos.error(leerError(e).mensajes.join(' '));
+    } finally {
+      this.exportando.set(false);
+    }
   }
 
   async alternarActivo(v: Vehiculo) {
