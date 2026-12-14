@@ -156,10 +156,6 @@ Fragmentos del código que implementan el acceso administrativo.
 
 ---
 
-`Evidencias.rar` contiene estas mismas capturas comprimidas.
-
----
-
 ## Semana 2: Vehículos, conductores y dashboard
 
 Requisitos RF-05 a RF-08 y RF-19. Tomadas el 30 de noviembre de 2026 sobre el código de la rama `Produccion`, con una base de datos nueva (`npm run migrate` y `npm run seed`). Las de pantalla son del navegador con el backend y el frontend corriendo en local; las de terminal muestran la salida real de cada comando. Los pasos para reproducirlas están en el [README principal](../README.md), punto 7.
