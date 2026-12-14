@@ -28,6 +28,72 @@
 .advertencia {
   display: block;
   margin-top: 0.25rem;
-  color: #6b4a00;
+  color: var(--texto-alerta);
   font-size: 0.8125rem;
+}
+
+.solo-impresion {
+  display: none;
+}
+
+/* =========================================================
+   Hoja impresa (botón "Imprimir")
+   Mientras se imprime, <body> lleva la clase "imprimiendo-servicios":
+   se ocultan el menú, la barra superior y el resto del panel, y queda
+   solo la tabla de servicios con su título, la fecha y los filtros.
+   ========================================================= */
+@media print {
+  ::ng-deep body.imprimiendo-servicios {
+    background: #fff;
+
+    .lateral,
+    .barra,
+    .velo,
+    .saltar,
+    app-avisos,
+    app-confirmar,
+    app-dashboard > :not(app-servicios-del-dia) {
+      display: none !important;
+    }
+
+    .panel {
+      display: block;
+    }
+
+    .contenido {
+      max-width: none;
+      padding: 0;
+    }
+  }
+
+  .servicios {
+    padding: 0;
+    border: 0;
+  }
+
+  .servicios__dias,
+  .filtros,
+  .no-imprimir {
+    display: none;
+  }
+
+  .solo-impresion {
+    display: block;
+  }
+
+  .servicios__membrete {
+    font-weight: 600;
+    color: var(--tinta);
+  }
+
+  /* Que una fila no quede partida entre dos hojas */
+  tr {
+    break-inside: avoid;
+  }
+
+  /* Los chips de estado conservan su color de fondo en la hoja */
+  .estado {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 }
