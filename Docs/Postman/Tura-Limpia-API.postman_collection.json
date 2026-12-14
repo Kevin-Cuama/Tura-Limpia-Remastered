@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "c6de0bdf-7573-4dad-b9e5-0500a90d73e3",
     "name": "Tura Limpia API",
-    "description": "Todos los endpoints del backend de Tura Limpia.\n\n**Cómo usarla**\n1. Importe este archivo en Postman (Import → archivo).\n2. En la colección → Variables, revise `baseUrl`, `correo` y `contrasena` (los del administrador de su .env).\n3. Ejecute **Autenticación → Iniciar sesión**: el token se guarda solo y las demás peticiones lo usan.\n4. Ejecute las peticiones en orden, o toda la colección con *Run collection*: los ids de lo que se crea se guardan solos.\n\nLos datos (placa, documento, nombres) se generan al azar en cada ejecución, así que se puede correr varias veces.\nLa carpeta **Cierre de sesión** va al final porque invalida el token.",
+    "description": "Todos los endpoints del backend de Tura Limpia.\n\n**Cómo usarla**\n1. Importe este archivo en Postman (Import → archivo).\n2. En la colección → Variables, revise `baseUrl`, `correo` y `contrasena` (los del administrador de su .env).\n3. Ejecute **Autenticación → Iniciar sesión**: el token se guarda solo y las demás peticiones lo usan.\n4. Ejecute las peticiones en orden, o toda la colección con *Run collection*: los ids de lo que se crea se guardan solos.\n\nLos datos (placa, documento, nombres) se generan al azar en cada ejecución, así que se puede correr varias veces.\nLa carpeta **Cierre de sesión** va al final porque invalida el token.\n\n**Ejemplos de respuesta:** las peticiones principales traen un ejemplo real (pestaña *Examples* en Postman), tomado de una ejecución contra el backend local con los datos de prueba: inicio de sesión, errores 400, 401 y 409, vehículos, rutas con su recorrido, programación con cruce de horario y dashboard. El token aparece reemplazado por un texto.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -153,6 +153,53 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "200 · Sesión iniciada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                },
+                "description": "RF-01. Guarda el token en la variable {{token}}; las demás peticiones lo usan solas.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"contrasena\": \"{{contrasena}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"mensaje\": \"Bienvenido administrador\",\n  \"token\": \"<token JWT: se guarda solo en la variable token>\",\n  \"administrador\": {\n    \"id\": 1,\n    \"nombre\": \"Administrador\",\n    \"correo\": \"admin@turalimpia.com\"\n  }\n}"
+            }
           ]
         },
         {
@@ -198,6 +245,53 @@
                   "pm.test('Mensaje comprensible', () => pm.expect(pm.response.json().message).to.eql('Correo o contraseña incorrectos.'));"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "401 · Correo o contraseña incorrectos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                },
+                "description": "RF-01. Debe responder 401 con un mensaje claro.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"contrasena\": \"incorrecta\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Correo o contraseña incorrectos.\",\n  \"error\": \"Unauthorized\",\n  \"statusCode\": 401\n}"
             }
           ]
         },
@@ -261,6 +355,40 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "401 · Sin token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/administrador/perfil",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "administrador",
+                    "perfil"
+                  ]
+                },
+                "description": "RF-03. Sin token debe responder 401.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Token no proporcionado.\",\n  \"error\": \"Unauthorized\",\n  \"statusCode\": 401\n}"
+            }
           ]
         }
       ]
@@ -305,6 +433,46 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "200 · Primera página de vehículos",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/vehiculos?paginaActual=1&paginasRegistro=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehiculos"
+                  ],
+                  "query": [
+                    {
+                      "key": "paginaActual",
+                      "value": "1"
+                    },
+                    {
+                      "key": "paginasRegistro",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "RF-05. Filtros opcionales: buscar, estadoOperativo (DISPONIBLE, EN_SERVICIO, MANTENIMIENTO, FUERA_DE_SERVICIO), activo (true/false)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": 1,\n      \"placa\": \"TLA101\",\n      \"marca\": \"Chevrolet\",\n      \"modelo\": \"NPR Compactador\",\n      \"capacidad\": 8,\n      \"estadoOperativo\": \"DISPONIBLE\",\n      \"activo\": true,\n      \"creadoEn\": \"2026-12-08T19:18:54.548Z\",\n      \"actualizadoEn\": \"2026-12-08T19:18:54.548Z\"\n    },\n    {\n      \"id\": 2,\n      \"placa\": \"TLA102\",\n      \"marca\": \"Hino\",\n      \"modelo\": \"Serie 300\",\n      \"capacidad\": 10,\n      \"estadoOperativo\": \"DISPONIBLE\",\n      \"activo\": true,\n      \"creadoEn\": \"2026-12-08T19:18:54.548Z\",\n      \"actualizadoEn\": \"2026-12-08T19:18:54.548Z\"\n    },\n    {\n      \"id\": 3,\n      \"placa\": \"TLA103\",\n      \"marca\": \"Isuzu\",\n      \"modelo\": \"FVR\",\n      \"capacidad\": 12,\n      \"estadoOperativo\": \"EN_SERVICIO\",\n      \"activo\": true,\n      \"creadoEn\": \"2026-12-08T19:18:54.548Z\",\n      \"actualizadoEn\": \"2026-12-08T19:18:54.548Z\"\n    },\n    {\n      \"id\": 4,\n      \"placa\": \"TLA104\",\n      \"marca\": \"Ford\",\n      \"modelo\": \"Cargo 1723\",\n      \"capacidad\": 9,\n      \"estadoOperativo\": \"MANTENIMIENTO\",\n      \"activo\": true,\n      \"creadoEn\": \"2026-12-08T19:18:54.548Z\",\n      \"actualizadoEn\": \"2026-12-08T19:18:54.548Z\"\n    },\n    {\n      \"id\": 5,\n      \"placa\": \"TLA105\",\n      \"marca\": \"Kia\",\n      \"modelo\": \"K3000\",\n      \"capacidad\": 4,\n      \"estadoOperativo\": \"FUERA_DE_SERVICIO\",\n      \"activo\": false,\n      \"creadoEn\": \"2026-12-08T19:18:54.548Z\",\n      \"actualizadoEn\": \"2026-12-08T19:18:54.548Z\"\n    }\n  ],\n  \"total\": 5,\n  \"paginaActual\": 1,\n  \"paginasRegistro\": 10,\n  \"totalPaginas\": 1\n}"
+            }
           ]
         },
         {
@@ -348,6 +516,50 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "201 · Vehículo registrado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/vehiculos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehiculos"
+                  ]
+                },
+                "description": "RF-05. La placa no se puede repetir. Guarda el id en {{idVehiculo}}.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"placa\": \"{{placa}}\",\n  \"marca\": \"Chevrolet\",\n  \"modelo\": \"NPR\",\n  \"capacidad\": 8\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 6,\n  \"placa\": \"KTL570\",\n  \"marca\": \"Chevrolet\",\n  \"modelo\": \"NPR\",\n  \"capacidad\": 8,\n  \"estadoOperativo\": \"DISPONIBLE\",\n  \"activo\": true,\n  \"creadoEn\": \"2026-12-08T19:19:10.677Z\",\n  \"actualizadoEn\": \"2026-12-08T19:19:10.677Z\"\n}"
+            }
           ]
         },
         {
@@ -389,6 +601,50 @@
                   "pm.test('Responde 409', () => pm.response.to.have.status(409));"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "409 · Placa repetida",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/vehiculos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehiculos"
+                  ]
+                },
+                "description": "RF-05. Debe responder 409.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"placa\": \"{{placa}}\",\n  \"marca\": \"Ford\",\n  \"modelo\": \"F\",\n  \"capacidad\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Ya existe un vehículo con esa placa.\",\n  \"error\": \"Conflict\",\n  \"statusCode\": 409\n}"
             }
           ]
         },
@@ -1042,6 +1298,50 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "201 · Ruta creada con barrios y recorrido",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/rutas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "rutas"
+                  ]
+                },
+                "description": "RF-10 a RF-13. barrios y puntos son opcionales. El orden de los puntos es el orden del recorrido (mínimo 2).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Ruta Prueba {{sufijo}}\",\n  \"descripcion\": \"Ruta creada desde Postman\",\n  \"tipoServicio\": \"Recolección domiciliaria\",\n  \"barrios\": [\n    \"{{idBarrio}}\"\n  ],\n  \"puntos\": [\n    {\n      \"latitud\": 3.8801,\n      \"longitud\": -77.0312,\n      \"referencia\": \"Inicio\"\n    },\n    {\n      \"latitud\": 3.8815,\n      \"longitud\": -77.029\n    },\n    {\n      \"latitud\": 3.883,\n      \"longitud\": -77.027,\n      \"referencia\": \"Fin\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 4,\n  \"nombre\": \"Ruta Prueba 550360\",\n  \"descripcion\": \"Ruta creada desde Postman\",\n  \"tipoServicio\": \"Recolección domiciliaria\",\n  \"estado\": \"ACTIVA\",\n  \"barrios\": [\n    {\n      \"id\": 9,\n      \"nombre\": \"Barrio Prueba 550360\"\n    }\n  ],\n  \"cantidadPuntos\": 3,\n  \"tieneRecorrido\": true,\n  \"programacionesActivas\": 0,\n  \"puntos\": [\n    {\n      \"orden\": 1,\n      \"latitud\": 3.8801,\n      \"longitud\": -77.0312,\n      \"referencia\": \"Inicio\"\n    },\n    {\n      \"orden\": 2,\n      \"latitud\": 3.8815,\n      \"longitud\": -77.029,\n      \"referencia\": null\n    },\n    {\n      \"orden\": 3,\n      \"latitud\": 3.883,\n      \"longitud\": -77.027,\n      \"referencia\": \"Fin\"\n    }\n  ],\n  \"creadoEn\": \"2026-12-08T19:19:11.054Z\",\n  \"actualizadoEn\": \"2026-12-08T19:19:11.054Z\"\n}"
+            }
           ]
         },
         {
@@ -1248,6 +1548,38 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "200 · Recorrido en orden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/rutas/{{idRuta}}/recorrido",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "rutas",
+                    "{{idRuta}}",
+                    "recorrido"
+                  ]
+                },
+                "description": "RF-13. Solo los puntos, para dibujar el mapa."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"idRuta\": 4,\n  \"puntos\": [\n    {\n      \"orden\": 1,\n      \"latitud\": 3.8801,\n      \"longitud\": -77.0312,\n      \"referencia\": \"Inicio\"\n    },\n    {\n      \"orden\": 2,\n      \"latitud\": 3.8815,\n      \"longitud\": -77.029,\n      \"referencia\": null\n    },\n    {\n      \"orden\": 3,\n      \"latitud\": 3.883,\n      \"longitud\": -77.027,\n      \"referencia\": \"Fin\"\n    }\n  ]\n}"
+            }
           ]
         },
         {
@@ -1410,6 +1742,50 @@
                   "pm.test('Responde 400', () => pm.response.to.have.status(400));"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "400 · Hora de fin antes de la de inicio",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/turnos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "turnos"
+                  ]
+                },
+                "description": "RF-14. Debe responder 400.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Noche {{sufijo}}\",\n  \"horaInicio\": \"22:00\",\n  \"horaFin\": \"06:00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"La hora de finalización debe ser posterior a la hora de inicio.\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
             }
           ]
         },
@@ -1582,6 +1958,50 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "201 · Programación registrada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/programaciones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "programaciones"
+                  ]
+                },
+                "description": "RF-15, RF-17 y RF-18. fecha = inicio (AAAA-MM-DD, hoy o después); dias se repiten cada semana. Responde 409 si un recurso no está disponible o hay cruce de horario.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"idRuta\": \"{{idRuta}}\",\n  \"idVehiculo\": \"{{idVehiculo}}\",\n  \"idConductor\": \"{{idConductor}}\",\n  \"idTurno\": \"{{idTurno}}\",\n  \"fecha\": \"{{fechaProgramacion}}\",\n  \"dias\": [\n    \"LUNES\",\n    \"MIERCOLES\",\n    \"VIERNES\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 3,\n  \"fecha\": \"2026-12-15\",\n  \"estado\": \"ACTIVA\",\n  \"dias\": [\n    \"LUNES\",\n    \"MIERCOLES\",\n    \"VIERNES\"\n  ],\n  \"ruta\": {\n    \"id\": 4,\n    \"nombre\": \"Ruta Prueba 550360\",\n    \"estado\": \"ACTIVA\",\n    \"tipoServicio\": \"Recolección domiciliaria\"\n  },\n  \"vehiculo\": {\n    \"id\": 6,\n    \"placa\": \"KTL570\",\n    \"marca\": \"Chevrolet\",\n    \"modelo\": \"NQR\",\n    \"estadoOperativo\": \"DISPONIBLE\",\n    \"activo\": true\n  },\n  \"conductor\": {\n    \"id\": 6,\n    \"nombreCompleto\": \"Pedro Pablo Sinisterra\",\n    \"numeroDocumento\": \"9757550360\",\n    \"estado\": \"ACTIVO\"\n  },\n  \"turno\": {\n    \"id\": 4,\n    \"nombre\": \"Turno Prueba 550360 editado\",\n    \"horaInicio\": \"15:00\",\n    \"horaFin\": \"23:00\"\n  },\n  \"creadoEn\": \"2026-12-08T19:19:11.358Z\",\n  \"actualizadoEn\": \"2026-12-08T19:19:11.358Z\"\n}"
+            }
           ]
         },
         {
@@ -1636,6 +2056,50 @@
                   "pm.test('Trae la lista de conflictos', () => pm.expect(pm.response.json().conflictos).to.have.length.above(0));"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "409 · Cruce de horario de vehículo y conductor",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/programaciones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "programaciones"
+                  ]
+                },
+                "description": "RF-18. Mismo vehículo y conductor, mismo turno y día: debe responder 409 con los conflictos.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"idRuta\": \"{{idRuta}}\",\n  \"idVehiculo\": \"{{idVehiculo}}\",\n  \"idConductor\": \"{{idConductor}}\",\n  \"idTurno\": \"{{idTurno}}\",\n  \"fecha\": \"{{fechaProgramacion}}\",\n  \"dias\": [\n    \"LUNES\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"statusCode\": 409,\n  \"error\": \"Conflict\",\n  \"message\": \"El conductor o el vehículo ya tienen otra programación en ese mismo día y horario.\",\n  \"conflictos\": [\n    {\n      \"idProgramacion\": 3,\n      \"ruta\": \"Ruta Prueba 550360\",\n      \"dias\": [\n        \"LUNES\"\n      ],\n      \"horario\": \"15:00 – 23:00\",\n      \"tipo\": \"VEHICULO\",\n      \"descripcion\": \"El vehículo KTL570 ya está asignado a Ruta Prueba 550360 los lunes de 15:00 – 23:00.\"\n    },\n    {\n      \"idProgramacion\": 3,\n      \"ruta\": \"Ruta Prueba 550360\",\n      \"dias\": [\n        \"LUNES\"\n      ],\n      \"horario\": \"15:00 – 23:00\",\n      \"tipo\": \"CONDUCTOR\",\n      \"descripcion\": \"Pedro Pablo Sinisterra ya está asignado a Ruta Prueba 550360 los lunes de 15:00 – 23:00.\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -1834,6 +2298,37 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "200 · Indicadores del dashboard",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/indicadores",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "indicadores"
+                  ]
+                },
+                "description": "RF-19. Totales calculados con datos reales."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"vehiculos\": {\n    \"total\": 6,\n    \"disponibles\": 3,\n    \"enServicio\": 1,\n    \"mantenimiento\": 1,\n    \"fueraDeServicio\": 1\n  },\n  \"conductores\": {\n    \"total\": 6,\n    \"activos\": 5,\n    \"inactivos\": 1\n  },\n  \"rutas\": {\n    \"total\": 4,\n    \"activas\": 3,\n    \"suspendidas\": 1,\n    \"programadas\": 2\n  },\n  \"programaciones\": {\n    \"activas\": 2,\n    \"serviciosHoy\": 1\n  },\n  \"generadoEn\": \"2026-12-08T19:19:11.517Z\"\n}"
+            }
           ]
         },
         {
@@ -1868,6 +2363,43 @@
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 · Servicios del día",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/servicios-del-dia?fecha={{fechaHoy}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "servicios-del-dia"
+                  ],
+                  "query": [
+                    {
+                      "key": "fecha",
+                      "value": "{{fechaHoy}}"
+                    }
+                  ]
+                },
+                "description": "RF-20. Filtros opcionales: fecha (por defecto hoy), idRuta, idConductor, idVehiculo, estado."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fecha\": \"2026-12-08\",\n  \"diaSemana\": \"MARTES\",\n  \"total\": 1,\n  \"servicios\": [\n    {\n      \"idProgramacion\": 2,\n      \"ruta\": {\n        \"id\": 2,\n        \"nombre\": \"Ruta Isla Cascajal\",\n        \"tipoServicio\": \"Recolección domiciliaria\"\n      },\n      \"conductor\": {\n        \"id\": 2,\n        \"nombreCompleto\": \"María José Valencia Riascos\"\n      },\n      \"vehiculo\": {\n        \"id\": 2,\n        \"placa\": \"TLA102\"\n      },\n      \"turno\": {\n        \"id\": 2,\n        \"nombre\": \"Tarde\",\n        \"horaInicio\": \"14:00\",\n        \"horaFin\": \"22:00\"\n      },\n      \"dias\": [\n        \"MARTES\",\n        \"JUEVES\",\n        \"SABADO\"\n      ],\n      \"estado\": \"EN_CURSO\",\n      \"advertencias\": []\n    }\n  ]\n}"
             }
           ]
         }
@@ -1933,6 +2465,37 @@
                   "pm.test('Sesión cerrada', () => pm.expect(pm.response.json().message).to.eql('La sesión fue cerrada. Inicie sesión de nuevo.'));"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "401 · Token de una sesión cerrada",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/administrador/perfil",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "administrador",
+                    "perfil"
+                  ]
+                },
+                "description": "RF-02. El token cerrado ya no sirve. Vuelva a ejecutar \"Iniciar sesión\" para seguir probando."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"La sesión fue cerrada. Inicie sesión de nuevo.\",\n  \"error\": \"Unauthorized\",\n  \"statusCode\": 401\n}"
             }
           ]
         }
