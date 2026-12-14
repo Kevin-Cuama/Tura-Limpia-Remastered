@@ -27,6 +27,13 @@ import {
  */
 @Injectable()
 export class DashboardService {
+  /**
+   * Calcula los indicadores del panel.
+   * Hace las ocho consultas al mismo tiempo (Promise.all) para responder rápido:
+   * vehículos agrupados por estado, conductores, rutas, rutas con programación,
+   * programaciones activas y servicios de hoy. Los inactivos y las suspendidas
+   * se obtienen por diferencia con el total.
+   */
   async indicadores(): Promise<IndicadoresDashboard> {
     const hoy = hoyEnColombia();
     const [
@@ -49,6 +56,8 @@ export class DashboardService {
       ProgramacionRepository.contarDelDia(hoy),
     ]);
 
+    // Cuántos vehículos hay en un estado; 0 si ninguno. PostgreSQL devuelve
+    // los conteos agrupados como texto, por eso se convierten con Number().
     const porEstado = (estado: string) =>
       Number(
         (vehiculosPorEstado as unknown as { estadoOperativo: string; count: number }[]).find(
@@ -87,6 +96,13 @@ export class DashboardService {
     };
   }
 
+  /**
+   * Arma la tabla de servicios de un día.
+   * Busca las programaciones activas que prestan servicio esa fecha (según sus
+   * días y su fecha de inicio), y a cada una le calcula el estado del servicio
+   * según la hora de Colombia (programado, en curso o finalizado) y las
+   * advertencias si algo cambió después de programar.
+   */
   async serviciosDelDia(filtros: ServiciosDelDiaDto): Promise<RespuestaServiciosDelDia> {
     const hoy = hoyEnColombia();
     const fecha = filtros.fecha ?? hoy;

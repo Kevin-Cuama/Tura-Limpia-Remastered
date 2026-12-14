@@ -3,7 +3,15 @@ import { limiteYDesplazamiento } from '../../../core/dtos/paginacion.dto.js';
 import { ListarVehiculosDto } from '../dtos/vehiculo.dto.js';
 import { Vehiculo } from '../models/vehiculo.model.js';
 
+/**
+ * Consultas a la tabla vehiculo. Los servicios no usan Sequelize directamente:
+ * siempre pasan por aquí, así las consultas quedan en un solo lugar.
+ */
 export class VehiculoRepository {
+  /**
+   * Lista con búsqueda por placa, marca o modelo (sin distinguir mayúsculas,
+   * con iLike), filtros por estado y por activo, orden por placa y paginación.
+   */
   static listar(filtros: ListarVehiculosDto) {
     const where: WhereOptions = {};
     if (filtros.buscar) {
@@ -26,6 +34,7 @@ export class VehiculoRepository {
     });
   }
 
+  /** Busca un vehículo por su id; devuelve null si no existe. */
   static buscarPorId(id: number) {
     return Vehiculo.findByPk(id);
   }
@@ -37,6 +46,7 @@ export class VehiculoRepository {
     });
   }
 
+  /** Inserta un vehículo nuevo en la base de datos. */
   static crear(datos: Partial<Vehiculo>) {
     return Vehiculo.create(datos);
   }

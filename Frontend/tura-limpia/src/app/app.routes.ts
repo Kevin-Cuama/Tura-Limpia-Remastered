@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, invitadoGuard } from './core/guards/auth.guard';
+import { cambiosSinGuardarGuard } from './core/guards/cambios-sin-guardar.guard';
 
 /** Página de un módulo cargada solo cuando se visita (lazy loading). */
 const pagina = (titulo: string, cargar: Routes[number]['loadComponent']) => ({
@@ -38,12 +39,14 @@ export const routes: Routes = [
         ...pagina('Registrar vehículo', () =>
           import('./features/vehiculos/vehiculo-formulario').then((m) => m.VehiculoFormulario),
         ),
+        canDeactivate: [cambiosSinGuardarGuard],
       },
       {
         path: 'vehiculos/:id',
         ...pagina('Vehículo', () =>
           import('./features/vehiculos/vehiculo-formulario').then((m) => m.VehiculoFormulario),
         ),
+        canDeactivate: [cambiosSinGuardarGuard],
       },
       {
         path: 'conductores',
@@ -56,12 +59,14 @@ export const routes: Routes = [
         ...pagina('Registrar conductor', () =>
           import('./features/conductores/conductor-formulario').then((m) => m.ConductorFormulario),
         ),
+        canDeactivate: [cambiosSinGuardarGuard],
       },
       {
         path: 'conductores/:id',
         ...pagina('Conductor', () =>
           import('./features/conductores/conductor-formulario').then((m) => m.ConductorFormulario),
         ),
+        canDeactivate: [cambiosSinGuardarGuard],
       },
 
       // Entrega 3: barrios, rutas y mapa (RF-09 a RF-13)
@@ -111,7 +116,14 @@ export const routes: Routes = [
           import('./features/programacion/programacion-formulario').then((m) => m.ProgramacionFormulario),
         ),
       },
+
+      // Cualquier otra dirección: página "No encontrada" (antes mandaba al panel sin avisar)
+      {
+        path: '**',
+        ...pagina('Página no encontrada', () =>
+          import('./features/no-encontrada/no-encontrada').then((m) => m.NoEncontrada),
+        ),
+      },
     ],
   },
-  { path: '**', redirectTo: 'dashboard' },
 ];
