@@ -164,8 +164,7 @@
   }
 }
 
-.barra__menu,
-.barra__tema {
+.barra__menu {
   display: none;
   width: 44px;
   height: 44px;
@@ -238,15 +237,6 @@
   .carga__linea {
     width: 100%;
     animation: none;
-  }
-}
-
-/* Botón de tema: siempre visible, mismo tamaño que el del menú */
-.barra__tema {
-  display: grid;
-
-  &:hover {
-    border-color: var(--tinta-3);
   }
 }
 

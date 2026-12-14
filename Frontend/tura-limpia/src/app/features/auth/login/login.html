@@ -45,6 +45,9 @@
 
   <!-- Formulario -->
   <section class="acceso">
+    <!-- Tema claro u oscuro antes de entrar; se mantiene al iniciar sesión -->
+    <app-boton-tema class="acceso__tema" />
+
     <form class="formulario" [formGroup]="formulario" (ngSubmit)="iniciarSesion()" novalidate>
       <h1>Iniciar sesión</h1>
       <p class="formulario__ayuda">
