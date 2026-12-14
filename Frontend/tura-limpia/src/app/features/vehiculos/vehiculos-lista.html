@@ -37,7 +37,7 @@
   }
 
   <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
-    <table class="tabla">
+    <table class="tabla tabla--tarjetas">
       <thead>
         <tr>
           <th scope="col">Placa</th>
@@ -50,13 +50,13 @@
       <tbody>
         @for (v of resultado()?.datos ?? []; track v.id) {
           <tr [class.fila-inactiva]="!v.activo">
-            <td>
+            <td data-etiqueta="Placa">
               <strong>{{ v.placa }}</strong>
               @if (!v.activo) { <span class="sub">Desactivado</span> }
             </td>
-            <td>{{ v.marca }} <span class="sub">{{ v.modelo }}</span></td>
-            <td class="num">{{ v.capacidad }}</td>
-            <td>
+            <td data-etiqueta="Marca y modelo">{{ v.marca }} <span class="sub">{{ v.modelo }}</span></td>
+            <td class="num" data-etiqueta="Capacidad (m³)">{{ v.capacidad }}</td>
+            <td data-etiqueta="Estado">
               @if (v.activo) {
                 <label class="solo-lectores" [for]="'estado-' + v.id">Estado de {{ v.placa }}</label>
                 <select [id]="'estado-' + v.id" class="selector-estado"

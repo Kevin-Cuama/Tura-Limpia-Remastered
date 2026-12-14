@@ -13,6 +13,8 @@ import { Paginador } from '../../shared/paginador/paginador';
   selector: 'app-vehiculos-lista',
   imports: [RouterLink, Paginador],
   templateUrl: './vehiculos-lista.html',
+  // En el celular la tabla se ve como tarjetas
+  styleUrls: ['../../shared/tabla-tarjetas.scss'],
 })
 export class VehiculosLista implements OnInit {
   private readonly api = inject(VehiculosApi);
