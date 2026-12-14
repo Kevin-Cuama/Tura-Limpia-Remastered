@@ -52,7 +52,7 @@
   }
 
   <div class="tabla-contenedor" [attr.aria-busy]="cargando()">
-    <table class="tabla">
+    <table class="tabla tabla--tarjetas">
       <thead>
         <tr>
           <th scope="col">Horario</th>
@@ -66,16 +66,16 @@
       <tbody>
         @for (s of respuesta()?.servicios ?? []; track s.idProgramacion) {
           <tr>
-            <td><strong>{{ s.turno.horaInicio }} – {{ s.turno.horaFin }}</strong><span class="sub">{{ s.turno.nombre }}</span></td>
-            <td>
+            <td data-etiqueta="Horario"><strong>{{ s.turno.horaInicio }} – {{ s.turno.horaFin }}</strong><span class="sub">{{ s.turno.nombre }}</span></td>
+            <td data-etiqueta="Ruta">
               {{ s.ruta.nombre }}<span class="sub">{{ s.ruta.tipoServicio }}</span>
               @for (a of s.advertencias; track a) {
                 <span class="advertencia">⚠ {{ a }}</span>
               }
             </td>
-            <td>{{ s.conductor.nombreCompleto }}</td>
-            <td>{{ s.vehiculo.placa }}</td>
-            <td><span [class]="'estado estado--' + etiqueta[s.estado].tono">{{ etiqueta[s.estado].texto }}</span></td>
+            <td data-etiqueta="Conductor">{{ s.conductor.nombreCompleto }}</td>
+            <td data-etiqueta="Vehículo">{{ s.vehiculo.placa }}</td>
+            <td data-etiqueta="Estado"><span [class]="'estado estado--' + etiqueta[s.estado].tono">{{ etiqueta[s.estado].texto }}</span></td>
             <td>
               <div class="acciones">
                 <a class="boton boton--secundario boton--chico" [routerLink]="['/rutas', s.ruta.id, 'mapa']">Ver mapa</a>

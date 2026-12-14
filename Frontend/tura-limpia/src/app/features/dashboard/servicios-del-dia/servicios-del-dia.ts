@@ -16,7 +16,8 @@ import { OpcionesProgramacion } from '../../programacion/opciones-programacion';
   selector: 'app-servicios-del-dia',
   imports: [RouterLink, DatePipe],
   templateUrl: './servicios-del-dia.html',
-  styleUrl: './servicios-del-dia.scss',
+  // En el celular la tabla se ve como tarjetas
+  styleUrls: ['./servicios-del-dia.scss', '../../../shared/tabla-tarjetas.scss'],
 })
 export class ServiciosDelDia implements OnInit {
   private readonly api = inject(ProgramacionesApi);
