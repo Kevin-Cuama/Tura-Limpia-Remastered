@@ -185,7 +185,7 @@ npm test
 npm run test:e2e
 ```
 
-Deben pasar **103 pruebas unitarias** y **37 e2e** (acceso, vehículos, conductores, barrios, rutas, mapa, turnos, programación y límite de intentos). El frontend tiene sus propias **21 pruebas**: `npx ng test --watch=false` en `Frontend\tura-limpia`. El resultado de cada prueba está en el [reporte de pruebas V-002](Docs/Pruebas/Reporte-de-Pruebas-V-002.pdf).
+Deben pasar **103 pruebas unitarias** y **37 e2e** (acceso, vehículos, conductores, barrios, rutas, mapa, turnos, programación y límite de intentos). El frontend tiene sus propias **23 pruebas**: `npx ng test --watch=false` en `Frontend\tura-limpia`. El resultado de cada prueba está en el [reporte de pruebas V-002](Docs/Pruebas/Reporte-de-Pruebas-V-002.pdf).
 
 **4.5 Levantar el backend.**
 
