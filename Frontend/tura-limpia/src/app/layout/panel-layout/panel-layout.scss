@@ -250,6 +250,33 @@
   }
 }
 
+/* ---------- Accesibilidad ---------- */
+/* Enlace "Saltar al contenido": oculto hasta que recibe el foco con Tab */
+.saltar {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radio-control);
+  background: var(--senal);
+  color: var(--mangle-900);
+  font-weight: 600;
+  text-decoration: none;
+  translate: 0 -200%;
+
+  &:focus-visible {
+    translate: 0 0;
+    box-shadow: 0 0 0 3px var(--mangle-900);
+  }
+}
+
+/* El contenido recibe el foco por código; no se dibuja un recuadro alrededor de toda la página */
+.contenido:focus {
+  outline: none;
+  box-shadow: none;
+}
+
 .contenido {
   flex: 1;
   width: 100%;

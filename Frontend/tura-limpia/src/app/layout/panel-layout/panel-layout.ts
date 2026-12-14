@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -33,6 +33,8 @@ export class PanelLayout {
   readonly administrador = this.auth.administrador;
   readonly hoy = new Date();
   readonly menuAbierto = signal(false);
+  private readonly contenido = viewChild.required<ElementRef<HTMLElement>>('contenido');
+  private primeraCarga = true;
 
   // El menú se dibuja como una ruta: cada módulo es una parada
   readonly enlaces: EnlaceMenu[] = [
@@ -52,7 +54,29 @@ export class PanelLayout {
         filter((e) => e instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.menuAbierto.set(false));
+      .subscribe(() => {
+        this.menuAbierto.set(false);
+        // Accesibilidad: al cambiar de página, el foco pasa al contenido nuevo
+        // (si no, quien usa teclado o lector de pantalla se queda en el menú)
+        if (this.primeraCarga) {
+          this.primeraCarga = false;
+        } else {
+          this.irAlContenido();
+        }
+      });
+  }
+
+  /** Lleva el foco al contenido principal (enlace "Saltar al contenido" y cambio de página). */
+  irAlContenido(evento?: Event): void {
+    evento?.preventDefault();
+    this.contenido().nativeElement.focus({ preventScroll: !evento });
+  }
+
+  /** Escape cierra el menú en el celular y devuelve el foco al botón. */
+  cerrarMenu(): void {
+    if (!this.menuAbierto()) return;
+    this.menuAbierto.set(false);
+    document.querySelector<HTMLElement>('.barra__menu')?.focus();
   }
 
   cerrarSesion(): void {
