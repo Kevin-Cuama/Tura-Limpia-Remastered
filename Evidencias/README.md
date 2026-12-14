@@ -401,3 +401,89 @@ Requisitos RF-14 a RF-20. Tomadas el 30 de noviembre de 2026 sobre el código de
 **Captura 18 - Coleccion de Postman con Newman 2 de 2.** Turnos, programación, dashboard y cierre de sesión. Resumen: 48 peticiones y 53 comprobaciones, 0 fallas.
 
 ![Captura 18 - Coleccion de Postman con Newman 2 de 2](Semana%204/Captura%2018%20-%20Coleccion%20de%20Postman%20con%20Newman%202%20de%202.png)
+
+## Entrega final: seguridad, documentación de la API, pruebas y frontend
+
+Funciones agregadas en la etapa final. Tomadas el 8 de diciembre de 2026 sobre el código de `Produccion` con los cambios de la entrega final (las capturas 01 a 09, con los del backend; las 10 a 19, con los del frontend), con una base de datos nueva (`npm run migrate` y `npm run seed`). Las de pantalla son del navegador con el backend y el frontend corriendo en local; las de terminal muestran la salida real de cada comando. Los casos de prueba manuales están en [`Docs/Pruebas/Casos-de-Prueba-Manuales.pdf`](../Docs/Pruebas/Casos-de-Prueba-Manuales.pdf).
+
+### Seguridad y documentación de la API
+
+**Captura 01 - Documentacion interactiva de la API con Swagger.** La documentación interactiva en `/api/docs` (en la versión publicada, https://tura-limpia.vercel.app/api/docs): los 43 endpoints agrupados por módulo, con la descripción de cada uno.
+
+![Captura 01 - Documentacion interactiva de la API con Swagger](Entrega%20final/Captura%2001%20-%20Documentacion%20interactiva%20de%20la%20API%20con%20Swagger.png)
+
+**Captura 02 - Probar el inicio de sesion desde Swagger.** `POST /api/v1/login` probado desde Swagger con **Try it out**: responde 200 con los datos del administrador (el token se ocultó en la captura). En las cabeceras de la respuesta se ven las de seguridad que agrega `helmet`.
+
+![Captura 02 - Probar el inicio de sesion desde Swagger](Entrega%20final/Captura%2002%20-%20Probar%20el%20inicio%20de%20sesion%20desde%20Swagger.png)
+
+**Captura 03 - Limite de intentos de inicio de sesion.** Después de 5 intentos fallidos en un minuto con el mismo correo, el sexto responde 429 y la pantalla de login muestra "Demasiados intentos fallidos. Espere 58 segundos e intente de nuevo."
+
+![Captura 03 - Limite de intentos de inicio de sesion](Entrega%20final/Captura%2003%20-%20Limite%20de%20intentos%20de%20inicio%20de%20sesion.png)
+
+**Captura 04 - Direccion inexistente de la API con mensaje en espanol.** Una dirección que no existe responde 404 con un mensaje en español que indica dónde están las direcciones válidas (antes respondía "Cannot GET …").
+
+![Captura 04 - Direccion inexistente de la API con mensaje en espanol](Entrega%20final/Captura%2004%20-%20Direccion%20inexistente%20de%20la%20API%20con%20mensaje%20en%20espanol.png)
+
+**Captura 05 - Cabeceras de seguridad HTTP.** Cabeceras que agrega `helmet` a todas las respuestas: `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, entre otras.
+
+![Captura 05 - Cabeceras de seguridad HTTP](Entrega%20final/Captura%2005%20-%20Cabeceras%20de%20seguridad%20HTTP.png)
+
+### Pruebas automáticas
+
+**Captura 06 - Pruebas unitarias del backend (103).** 17 archivos y 103 pruebas unitarias del backend (antes 65). Son nuevas las de dashboard, barrios, salud, el límite de intentos y el mensaje de rutas inexistentes, y se ampliaron las de conductores y rutas.
+
+![Captura 06 - Pruebas unitarias del backend (103)](Entrega%20final/Captura%2006%20-%20Pruebas%20unitarias%20del%20backend%20%28103%29.png)
+
+**Captura 07 - Pruebas e2e del backend (37).** 37 pruebas de punta a punta contra PostgreSQL (antes 34), incluida `seguridad.e2e-spec.ts`: el sexto intento fallido responde 429 y el bloqueo de un correo no impide entrar al administrador.
+
+![Captura 07 - Pruebas e2e del backend (37)](Entrega%20final/Captura%2007%20-%20Pruebas%20e2e%20del%20backend%20%2837%29.png)
+
+**Captura 08 - Pruebas del frontend (21).** Las 21 pruebas del frontend siguen pasando.
+
+![Captura 08 - Pruebas del frontend (21)](Entrega%20final/Captura%2008%20-%20Pruebas%20del%20frontend%20%2821%29.png)
+
+**Captura 09 - Coleccion de Postman con Newman.** La colección completa: 48 peticiones y 53 comprobaciones sin fallas. La colección ahora trae ejemplos de respuesta reales.
+
+![Captura 09 - Coleccion de Postman con Newman](Entrega%20final/Captura%2009%20-%20Coleccion%20de%20Postman%20con%20Newman.png)
+
+### Mejoras del frontend
+
+**Captura 10 - Modo oscuro del panel.** Con el sistema en modo oscuro, el panel se ve oscuro automáticamente; el menú lateral no cambia. Kevin Cuama, cambio 1.
+
+![Captura 10 - Modo oscuro del panel](Entrega%20final/Captura%2010%20-%20Modo%20oscuro%20del%20panel.png)
+
+**Captura 11 - Boton para cambiar el tema.** Arriba, el panel en tema claro con el botón de la luna en la barra superior; abajo, después de presionarlo: tema oscuro y botón del sol. La elección se recuerda al volver a entrar. Kevin Cuama, cambio 2.
+
+![Captura 11 - Boton para cambiar el tema](Entrega%20final/Captura%2011%20-%20Boton%20para%20cambiar%20el%20tema.png)
+
+**Captura 12 - Vehiculos y conductores en el celular.** Con 390 px de ancho, las tablas de vehículos y conductores se ven como tarjetas, con los botones visibles y sin desplazamiento lateral. Jhonier Riascos, cambios 1 y 2.
+
+![Captura 12 - Vehiculos y conductores en el celular](Entrega%20final/Captura%2012%20-%20Vehiculos%20y%20conductores%20en%20el%20celular.png)
+
+**Captura 13 - Programacion y servicios del dia en el celular.** Las tablas de programación y de servicios del día (en el panel) también se ven como tarjetas en el celular. William Riascos, cambio 4.
+
+![Captura 13 - Programacion y servicios del dia en el celular](Entrega%20final/Captura%2013%20-%20Programacion%20y%20servicios%20del%20dia%20en%20el%20celular.png)
+
+**Captura 14 - Descarga de vehiculos en CSV.** Botón **Descargar CSV** en vehículos: aviso "Se descargaron 5 vehículos." y, abajo, el contenido real del archivo descargado, separado por punto y coma para que Excel lo abra en columnas. Conductores tiene el mismo botón. Jhonier Riascos, cambios 3 y 4.
+
+![Captura 14 - Descarga de vehiculos en CSV](Entrega%20final/Captura%2014%20-%20Descarga%20de%20vehiculos%20en%20CSV.png)
+
+**Captura 15 - Pagina no encontrada.** Una dirección del panel que no existe (`/vehiculoss`) muestra "Página no encontrada" con la dirección escrita; antes mandaba al panel sin avisar. Kevin Cuama, cambio 3.
+
+![Captura 15 - Pagina no encontrada](Entrega%20final/Captura%2015%20-%20Pagina%20no%20encontrada.png)
+
+**Captura 16 - Aviso de cambios sin guardar.** Al salir de *Registrar vehículo* con datos escritos, el panel pregunta "¿Salir sin guardar?". Funciona en los formularios de vehículos y conductores. Jhonier Riascos, cambio 5.
+
+![Captura 16 - Aviso de cambios sin guardar](Entrega%20final/Captura%2016%20-%20Aviso%20de%20cambios%20sin%20guardar.png)
+
+**Captura 17 - Indicador de carga.** Mientras el servidor responde se ve una línea amarilla bajo la barra superior y, si tarda más de 4 segundos, el aviso "Conectando con el servidor…" (abajo a la derecha). Para la captura se demoró la respuesta a propósito, como cuando Render está despertando. Kevin Cuama, cambio 4.
+
+![Captura 17 - Indicador de carga](Entrega%20final/Captura%2017%20-%20Indicador%20de%20carga.png)
+
+**Captura 18 - Saltar al contenido con el teclado.** Al presionar Tab por primera vez aparece "Saltar al contenido" (arriba a la izquierda), que lleva directo al contenido sin recorrer el menú. Kevin Cuama, cambio 5.
+
+![Captura 18 - Saltar al contenido con el teclado](Entrega%20final/Captura%2018%20-%20Saltar%20al%20contenido%20con%20el%20teclado.png)
+
+**Captura 19 - Servicios del dia impresos.** Hoja que sale con el botón **Imprimir** de los servicios del día: solo el nombre del sistema, la fecha y la tabla, sin menú ni botones (vista de impresión guardada en PDF). William Riascos, cambio 5.
+
+![Captura 19 - Servicios del dia impresos](Entrega%20final/Captura%2019%20-%20Servicios%20del%20dia%20impresos.png)
