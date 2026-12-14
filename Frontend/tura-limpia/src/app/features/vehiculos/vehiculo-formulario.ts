@@ -6,6 +6,7 @@ import { EstadoVehiculo, Vehiculo } from '../../core/models/api.models';
 import { VehiculosApi } from '../../core/services/api.service';
 import { AvisosService } from '../../shared/avisos/avisos.service';
 import { leerError } from '../../shared/errores';
+import { ConCambiosSinGuardar } from '../../core/guards/cambios-sin-guardar.guard';
 import { ESTADO_VEHICULO } from '../../shared/etiquetas';
 
 /** RF-05: registrar, consultar y editar un vehículo. */
@@ -14,7 +15,7 @@ import { ESTADO_VEHICULO } from '../../shared/etiquetas';
   imports: [ReactiveFormsModule, RouterLink, DatePipe],
   templateUrl: './vehiculo-formulario.html',
 })
-export class VehiculoFormulario implements OnInit {
+export class VehiculoFormulario implements OnInit, ConCambiosSinGuardar {
   /** Viene de la URL /vehiculos/:id (no existe en /vehiculos/nuevo). */
   readonly id = input<string>();
 
@@ -48,6 +49,11 @@ export class VehiculoFormulario implements OnInit {
       },
       error: (e) => this.errores.set(leerError(e).mensajes),
     });
+  }
+
+  /** Para el aviso al salir: hay cambios si se tocó el formulario y no se está guardando. */
+  tieneCambiosSinGuardar(): boolean {
+    return this.formulario.dirty && !this.guardando();
   }
 
   invalido(campo: keyof typeof this.formulario.controls) {

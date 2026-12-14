@@ -5,6 +5,7 @@ import { CATEGORIAS_LICENCIA, CategoriaLicencia, Conductor, EstadoConductor } fr
 import { ConductoresApi } from '../../core/services/api.service';
 import { AvisosService } from '../../shared/avisos/avisos.service';
 import { leerError } from '../../shared/errores';
+import { ConCambiosSinGuardar } from '../../core/guards/cambios-sin-guardar.guard';
 import { ESTADO_CONDUCTOR } from '../../shared/etiquetas';
 
 /** RF-07 y RF-08: registrar, consultar y editar un conductor. */
@@ -13,7 +14,7 @@ import { ESTADO_CONDUCTOR } from '../../shared/etiquetas';
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './conductor-formulario.html',
 })
-export class ConductorFormulario implements OnInit {
+export class ConductorFormulario implements OnInit, ConCambiosSinGuardar {
   readonly id = input<string>();
 
   private readonly api = inject(ConductoresApi);
@@ -47,6 +48,11 @@ export class ConductorFormulario implements OnInit {
       },
       error: (e) => this.errores.set(leerError(e).mensajes),
     });
+  }
+
+  /** Para el aviso al salir: hay cambios si se tocó el formulario y no se está guardando. */
+  tieneCambiosSinGuardar(): boolean {
+    return this.formulario.dirty && !this.guardando();
   }
 
   invalido(campo: keyof typeof this.formulario.controls) {
