@@ -1,6 +1,8 @@
 <section class="servicios panel-blanco" aria-labelledby="titulo-servicios">
   <div class="servicios__cabeza">
     <div>
+      <!-- Solo en la hoja impresa -->
+      <p class="solo-impresion servicios__membrete">Tura Limpia · Recolección de residuos de Buenaventura</p>
       <h2 id="titulo-servicios">
         Servicios {{ filtros().fecha === hoy ? 'de hoy' : 'del día' }}
       </h2>
@@ -9,6 +11,9 @@
           {{ diaLargo[r.diaSemana] }}, {{ r.fecha + 'T12:00:00' | date: "d 'de' MMMM" }} ·
           {{ r.total }} {{ r.total === 1 ? 'servicio programado' : 'servicios programados' }}
         </p>
+        @if (filtrosTexto(); as texto) {
+          <p class="solo-impresion">Filtros: {{ texto }}</p>
+        }
       }
     </div>
     <div class="servicios__dias">
@@ -16,6 +21,14 @@
       <button type="button" class="boton boton--secundario boton--chico" (click)="filtrar('fecha', hoy)"
         [disabled]="filtros().fecha === hoy">Hoy</button>
       <button type="button" class="boton boton--secundario boton--chico" (click)="moverDia(1)" aria-label="Día siguiente">→</button>
+      <button type="button" class="boton boton--secundario boton--chico" (click)="imprimir()"
+        [disabled]="cargando() || !respuesta()?.total">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"
+            stroke-linejoin="round" />
+        </svg>
+        Imprimir
+      </button>
     </div>
   </div>
 
@@ -60,7 +73,7 @@
           <th scope="col">Conductor</th>
           <th scope="col">Vehículo</th>
           <th scope="col">Estado</th>
-          <th scope="col"><span class="solo-lectores">Mapa</span></th>
+          <th scope="col" class="no-imprimir"><span class="solo-lectores">Mapa</span></th>
         </tr>
       </thead>
       <tbody>
@@ -76,7 +89,7 @@
             <td data-etiqueta="Conductor">{{ s.conductor.nombreCompleto }}</td>
             <td data-etiqueta="Vehículo">{{ s.vehiculo.placa }}</td>
             <td data-etiqueta="Estado"><span [class]="'estado estado--' + etiqueta[s.estado].tono">{{ etiqueta[s.estado].texto }}</span></td>
-            <td>
+            <td class="no-imprimir">
               <div class="acciones">
                 <a class="boton boton--secundario boton--chico" [routerLink]="['/rutas', s.ruta.id, 'mapa']">Ver mapa</a>
               </div>
