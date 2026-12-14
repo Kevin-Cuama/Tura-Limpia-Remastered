@@ -152,7 +152,7 @@
     padding: 0 0.875rem;
     font: 400 var(--t-base) var(--fuente);
     color: var(--tinta);
-    background: #fff;
+    background: var(--campo);
     border: 1px solid var(--linea);
     border-radius: var(--radio-control);
     transition: border-color 120ms ease;

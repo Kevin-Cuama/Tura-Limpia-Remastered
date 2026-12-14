@@ -1,0 +1,93 @@
+/* =========================================================
+   Tablas como tarjetas en pantallas pequeñas (celular)
+   Uso: la tabla lleva la clase "tabla--tarjetas" y cada celda
+   data-etiqueta="Nombre de la columna", que se muestra como título.
+   Las celdas sin data-etiqueta (acciones, "sin resultados") ocupan
+   todo el ancho. El componente incluye este archivo en styleUrls.
+   ========================================================= */
+
+/* Solo en pantalla: al imprimir se mantiene la tabla normal */
+@media screen and (max-width: 720px) {
+  .tabla-contenedor:has(.tabla--tarjetas) {
+    overflow: visible;
+    background: none;
+    border: 0;
+  }
+
+  .tabla--tarjetas {
+    display: block;
+
+    /* Los títulos de las columnas se ocultan a la vista, no a los lectores de pantalla */
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    tbody {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    tr {
+      display: block;
+      padding: 0.25rem 1rem;
+      background: var(--superficie);
+      border: 1px solid var(--linea-suave);
+      border-radius: var(--radio-panel);
+    }
+
+    tbody tr:hover {
+      background: var(--superficie);
+    }
+
+    /* El título va a la izquierda y el contenido fluye normal a la derecha */
+    td {
+      display: block;
+      position: relative;
+      min-height: 2.5rem;
+      padding: 0.625rem 0 0.625rem calc(var(--ancho-etiqueta) + 0.75rem);
+      text-align: left;
+      border-bottom: 1px solid var(--linea-suave);
+      --ancho-etiqueta: min(38%, 9rem);
+    }
+
+    td:last-child {
+      border-bottom: 0;
+    }
+
+    td::before {
+      content: attr(data-etiqueta);
+      position: absolute;
+      top: 0.625rem;
+      left: 0;
+      width: var(--ancho-etiqueta);
+      font-weight: 600;
+      color: var(--tinta-2);
+    }
+
+    td:not([data-etiqueta]) {
+      padding-left: 0;
+    }
+
+    td:not([data-etiqueta])::before {
+      display: none;
+    }
+
+    .num {
+      text-align: left;
+    }
+
+    .acciones {
+      justify-content: flex-start;
+    }
+
+    /* Botones más fáciles de tocar con el dedo */
+    .acciones .boton {
+      min-height: 40px;
+      flex: 1 1 auto;
+    }
+  }
+}
