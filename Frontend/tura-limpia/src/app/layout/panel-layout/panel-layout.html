@@ -36,6 +36,14 @@
 
   <div class="principal">
     <header class="barra">
+      @if (cargando()) {
+        <!-- Línea de carga: aparece solo si la petición tarda más de un instante -->
+        <div class="carga" role="status">
+          <span class="carga__linea" aria-hidden="true"></span>
+          <span class="carga__texto">Conectando con el servidor…</span>
+        </div>
+      }
+
       <button class="barra__menu" type="button" (click)="menuAbierto.set(!menuAbierto())"
         aria-controls="menu-principal" [attr.aria-expanded]="menuAbierto()" aria-label="Abrir menú">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

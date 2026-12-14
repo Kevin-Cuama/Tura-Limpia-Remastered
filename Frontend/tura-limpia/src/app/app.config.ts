@@ -5,6 +5,7 @@ import { registerLocaleData } from '@angular/common';
 import localeEsCo from '@angular/common/locales/es-CO';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { cargaInterceptor } from './core/interceptors/carga.interceptor';
 
 // Fechas y números en español de Colombia (ej.: "domingo, 22 de noviembre")
 registerLocaleData(localeEsCo);
@@ -13,7 +14,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(withInterceptors([cargaInterceptor, authInterceptor])),
     { provide: LOCALE_ID, useValue: 'es-CO' },
   ],
 };

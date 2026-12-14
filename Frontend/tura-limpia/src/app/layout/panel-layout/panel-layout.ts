@@ -7,6 +7,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { Avisos } from '../../shared/avisos/avisos';
 import { Confirmar } from '../../shared/confirmar/confirmar';
 import { TemaService } from '../../shared/tema.service';
+import { cargando } from '../../core/interceptors/carga.interceptor';
 
 export interface EnlaceMenu {
   ruta: string;
@@ -27,6 +28,7 @@ export class PanelLayout {
   private readonly auth = inject(AuthService);
 
   readonly tema = inject(TemaService);
+  readonly cargando = cargando;
 
   readonly administrador = this.auth.administrador;
   readonly hoy = new Date();
