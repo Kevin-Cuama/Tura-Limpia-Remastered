@@ -12,6 +12,7 @@
     "migrate:undo": "sequelize-cli db:migrate:undo --config src/config/config.js --migrations-path src/migrations",
     "migrate:undo:all": "sequelize-cli db:migrate:undo:all --config src/config/config.js --migrations-path src/migrations",
     "seed": "sequelize-cli db:seed:all --config src/config/config.js --seeders-path src/seeders",
+    "db:reiniciar": "npm run migrate:undo:all && npm run migrate && npm run seed",
     "build": "nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",

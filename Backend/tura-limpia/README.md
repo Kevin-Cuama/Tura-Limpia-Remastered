@@ -70,6 +70,16 @@ Para volver a empezar con la base de datos vacía:
 npm run migrate:undo:all
 ```
 
+## Reiniciar la base local en un paso
+
+```bash
+npm run db:reiniciar
+```
+
+Hace en un solo paso lo mismo que `npm run migrate:undo:all`, `npm run migrate` y `npm run seed`: borra todas las tablas, las vuelve a crear y carga el administrador inicial y los datos de prueba. Sirve para dejar la base como recién instalada cuando se llenó de datos de ensayo.
+
+> **Atención:** este comando **borra todos los datos** de la base configurada en el `.env`. Úselo solo con la base local de desarrollo, nunca con la base publicada (Neon o Render): antes de ejecutarlo, revise que el `.env` no tenga `DATABASE_URL` apuntando a la nube.
+
 ## Ejecutar
 
 ```bash
