@@ -4,15 +4,15 @@ Qué se entregó en cada entrega de **Tura Limpia**, qué se corrigió y cómo s
 
 | Entrega | Cierre | Release | Requisitos |
 | --- | --- | --- | --- |
-| [Entrega final](#entrega-final) | Lunes 14 de diciembre de 2026 | `entrega-final` | Seguridad, documentación de la API, mejoras del frontend, pruebas y documentación |
-| [Entrega 4](#entrega-4-turnos-programación-servicios-del-día-y-despliegue) | Publicada por adelantado el 30 de noviembre de 2026 | [`semana-4`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-4) | RF-14 a RF-20 |
+| [Entrega final](#entrega-final) | Lunes 14 de diciembre de 2026 | [`semana-4`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-4) | Seguridad, documentación de la API, mejoras del frontend, pruebas y documentación |
+| [Entrega 4](#entrega-4-turnos-programación-servicios-del-día-y-despliegue) | Publicada por adelantado el 30 de noviembre de 2026 | Dentro de [`semana-2`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-2) | RF-14 a RF-20 |
 | [Entrega 3](#entrega-3-barrios-rutas-y-recorrido-en-el-mapa) | Lunes 7 de diciembre de 2026 | [`Semana-3`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/Semana-3) | RF-09 a RF-13 |
 | [Entrega 2](#entrega-2-vehículos-conductores-y-dashboard) | Lunes 30 de noviembre de 2026 | [`semana-2`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-2) | RF-05 a RF-08, RF-19 |
 | [Entrega 1](#entrega-1-acceso-administrativo) | Lunes 23 de noviembre de 2026 | [`semana-1`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-1) | RF-01 a RF-04 |
 
 ## Entrega final
 
-Cierre: lunes 14 de diciembre de 2026. No agrega módulos nuevos: refuerza la seguridad, mejora la interfaz, documenta la API y el proyecto, y amplía las pruebas. Cada cambio entró con su propio pull request hacia `Desarrollo`.
+Cierre: lunes 14 de diciembre de 2026. Release [`semana-4`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-4), con la etiqueta sobre la versión final de `Produccion`. Evidencias: [entrega final](Evidencias/README.md#entrega-final-seguridad-documentación-de-la-api-pruebas-y-frontend). No agrega módulos nuevos: refuerza la seguridad, mejora la interfaz, documenta la API y el proyecto, y amplía las pruebas. Cada cambio entró con su propio pull request hacia `Desarrollo`.
 
 ### Seguridad
 
@@ -55,21 +55,24 @@ Cierre: lunes 14 de diciembre de 2026. No agrega módulos nuevos: refuerza la se
 
 ### Documentación del proyecto
 
-- Guía de contribución (`CONTRIBUTING.md`), plantilla de pull request, matriz de trazabilidad (`Docs/Trazabilidad.pdf`), índice de la documentación (`Docs/README.md`) y README final. (Lina Alomia)
+- [Guía de contribución](CONTRIBUTING.md) (en la raíz del repositorio), plantilla de pull request, [matriz de trazabilidad](Docs/Trazabilidad.pdf), [índice de la documentación](Docs/README.md) y [README final](README.md). (Lina Alomia)
 - Plantillas de issues, nombre correcto del PDF de configuración (antes `CONFIG~1.PDF`), configuración y variables de entorno V-002 con Neon y este registro de cambios. (Joselin Ruiz)
 - Criterios de aceptación V-002, requerimientos no funcionales V-002, casos de prueba manuales, reporte de pruebas V-002 y evidencias de la entrega final (`Evidencias/Entrega final/`). (Geraldine Valencia)
-- Guía de respaldo y restauración de la base de datos (`Docs/Respaldo-de-Base-de-Datos.pdf`). (Johan Grueso)
-- Manual de usuario, guía de despliegue con Neon y entorno de Postman para la versión publicada. (William Riascos)
+- [Guía de respaldo y restauración de la base de datos](Docs/Respaldo-de-Base-de-Datos.md). (Johan Grueso)
+- Comando `npm run db:reiniciar` en `Backend/tura-limpia`: borra la base local, crea las tablas y carga los datos de prueba en un paso; el README del backend advierte que borra todos los datos y que es solo para la base local. (Johan Grueso)
+- [Manual de usuario](Docs/Manual%20de%20Usuario/Manual-de-Usuario.pdf), [guía de despliegue con Neon, Render y Vercel](Docs/Despliegue.md) y [entorno de Postman para la versión publicada](Docs/Postman/Tura-Limpia-Produccion.postman_environment.json). (William Riascos)
 
 ### Correcciones
 
 - El README decía que `npm run migrate` crea 12 tablas; son 11 (hay 12 migraciones porque una solo agrega una restricción).
 - El PDF de configuración del backend tenía un nombre de archivo cortado (`CONFIG~1.PDF`) y el enlace del README apuntaba a ese nombre.
 - Los requerimientos no funcionales decían 120 pruebas; la V-002 tiene las cantidades de la versión final.
+- El README final había quedado en `Docs/README.md` en lugar del índice; ahora el README va en la raíz, el índice vuelve a `Docs/README.md` y la guía de contribución pasó de `Docs/` a la raíz. (Lina Alomia)
+- **Limpieza del repositorio:** se quitaron los archivos sueltos que habían quedado en la raíz (copias de pantallas de vehículos y conductores, capturas y `LEEME.md`), los archivos `Gitkeep` de carpetas que ya tienen contenido, `Evidencias/Evidencias.rar` (repetía las capturas de la semana 1), el `package-lock.json` vacío de la raíz, `Backend/package.json` y `Backend/package-lock.json` (no los usaba nada) y la dependencia sin uso `require` del backend. (Rodrigo Pérez)
 
 ## Entrega 4: turnos, programación, servicios del día y despliegue
 
-Release [`semana-4`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-4), publicado por adelantado el 30 de noviembre de 2026 junto con el despliegue. Evidencias: [semana 4](Evidencias/README.md#semana-4-turnos-programación-y-servicios-del-día).
+No tuvo release propio: se adelantó y quedó publicada el 30 de noviembre de 2026 dentro del release [`semana-2`](https://github.com/Kevin-Cuama/Tura-Limpia-Remastered/releases/tag/semana-2), junto con el despliegue. La etiqueta `semana-4` se usa para la entrega final. Evidencias: [semana 4](Evidencias/README.md#semana-4-turnos-programación-y-servicios-del-día).
 
 - **Turnos (RF-14):** crear, listar y editar; la hora de fin debe ser posterior a la de inicio y el nombre no se repite.
 - **Programación del servicio (RF-15, RF-16):** ruta, vehículo, conductor, turno, fecha de inicio y días de la semana; editar, desactivar, reactivar y cancelar; filtros por fecha, ruta, conductor, vehículo y estado.
